@@ -1,0 +1,512 @@
+#!/usr/bin/env python3
+"""
+WESC static site generator.
+Content lives in ACTIVITIES and the page builders below; pages are emitted
+into public/. This is the same content model the admin panel will write to.
+"""
+import html, os, pathlib, shutil
+
+OUT = pathlib.Path(__file__).parent / "public"
+
+# Visible "‹ … ›" placeholder notes. True while drafting with Mohamed,
+# False for anything that goes on the public domain.
+DRAFT_NOTES = False
+
+# ── helpers ────────────────────────────────────────────────────────────────
+def esc(s): return html.escape(s, quote=True)
+
+def T(ar, en, tag="p", cls=None, **attrs):
+    """Bilingual element. Arabic is the operative text and renders by default."""
+    a = f' class="{cls}"' if cls else ""
+    for k, v in attrs.items():
+        a += f' {k.replace("_","-")}="{esc(v)}"'
+    return f'<{tag}{a} data-ar="{esc(ar)}" data-en="{esc(en)}">{esc(ar)}</{tag}>'
+
+# ── the content model ──────────────────────────────────────────────────────
+AREAS = {
+    "climate":   ("المناخ والطاقة المتجددة", "Climate and renewable energy"),
+    "education": ("التعليم والتدريب البيئي", "Environmental education and training"),
+    "waste":     ("النفايات والتلوث",        "Waste and pollution"),
+}
+
+ACTIVITIES = [
+ dict(slug="founding-2022", date="2022-05-05", year=2022, area="education", feature=False,
+   ar_t="تأسيس النادي", en_t="The club is founded",
+   ar_s="جمعية طلابية علمية في كلية هندسة موارد المياه والهندسة البيئية بجامعة السودان للعلوم والتكنولوجيا.",
+   en_s="Founded as a student scientific association at the College of Water Resources and Environmental Engineering, Sudan University of Science and Technology."),
+ dict(slug="induction-2022", date="2022-06-17", year=2022, area="education", feature=False,
+   ar_t="البرنامج التنويري لطلاب المستوى الأول", en_t="Induction programme for first-year students",
+   ar_s="أول نشاط للنادي بعد انطلاقه — برنامج تعريفي شامل لطلاب المستوى الأول بالكلية.",
+   en_s="The club's first activity after launch — a full orientation programme for the college's first-year students."),
+ dict(slug="agm-2022", date="2022-06-30", year=2022, area="education", feature=False,
+   ar_t="الجمعية العمومية السنوية الأولى", en_t="First Annual General Assembly",
+   ar_s="أول جمعية عمومية للنادي، وبداية بنائه المؤسسي.",
+   en_s="The club's first general assembly, and the start of its institutional structure."),
+ dict(slug="point-of-view-2022", date="2022-07-02", year=2022, area="education", feature=False,
+   ar_t="سلسلة Point of View", en_t="Point of View series",
+   ar_s="سلسلة حلقات دورية ينتجها النادي حول قضايا المياه والبيئة.",
+   en_s="A recurring episode series produced by the club on water and environmental issues."),
+ dict(slug="arab-science-week-2022", date="2022-10-11", year=2022, area="education", feature=True,
+   ar_t="أسبوع العلوم العربي", en_t="Arab Science Week",
+   ar_s="شارك النادي بعدة فعاليات على مدى أسبوعين، منها محاضرة أونلاين مع م. عبدالودود البشير، وفعالية مشتركة مع تكامل الجمعيات الهندسية بالجامعة.",
+   en_s="The club ran several sessions across two weeks, including an online lecture with Eng. Abdelwadood Albashir and a joint event with the university's engineering societies."),
+ dict(slug="research-day-2023", date="2023-03-20", year=2023, area="education", feature=True,
+   ar_t="يوم البحث العلمي", en_t="Scientific research day",
+   ar_s="دعوة لتقديم الأوراق البحثية، ثم يوم كامل لعرضها ومناقشتها، نظّمه فريق من أعضاء النادي.",
+   en_s="A call for papers followed by a full day of presentations and discussion, organised by a team of club members."),
+ dict(slug="un-water-2023", date="2023-03-29", year=2023, area="climate", feature=False,
+   ar_t="مؤتمر الأمم المتحدة للمياه", en_t="UN Water Conference",
+   ar_s="تعليق النادي على مخرجات مؤتمر الأمم المتحدة للمياه وكلمة رئيس الجمعية العامة تشابا كوروشي.",
+   en_s="The club's commentary on the UN Water Conference and the address by General Assembly President Csaba Kőrösi."),
+ dict(slug="moringa-2023", date="2023-07-28", year=2023, area="waste", feature=True,
+   ar_t="تنقية المياه بلا محطات: المورينجا والبدائل النباتية",
+   en_t="Purifying water without treatment plants: Moringa and plant-based filters",
+   ar_s="بعد أن أخرجت الحرب معظم محطات التنقية عن الخدمة وشرّدت الناس إلى مناطق نائية، نشر النادي إرشادات عملية لتنقية مياه الشرب ببذور المورينجا، والبامية والصبار والحلبة.",
+   en_s="After the war put most treatment plants out of service and displaced people to remote areas, the club published practical guidance on purifying drinking water with Moringa seeds, and with okra, cactus and fenugreek."),
+ dict(slug="double-disaster-2023", date="2023-08-04", year=2023, area="climate", feature=True,
+   ar_t="كارثة مزدوجة: الحرب وموسم الأمطار", en_t="A double disaster: war and the rainy season",
+   ar_s="سلسلة منشورات عن تقاطع الحرب مع موسم الأمطار والفيضانات، وما يعنيه ذلك للمجتمعات النازحة.",
+   en_s="A series on the war colliding with the rainy season and floods, and what that means for displaced communities."),
+ dict(slug="flood-health-2023", date="2023-08-18", year=2023, area="waste", feature=False,
+   ar_t="المخاطر الصحية للفيضانات", en_t="The health risks of flooding",
+   ar_s="إرشادات عامة حول الأمراض المنقولة بالمياه ومخاطر الفيضانات على الصحة العامة.",
+   en_s="Public guidance on waterborne disease and the public-health risks that follow flooding."),
+ dict(slug="hydroponics-2023", date="2023-09-21", year=2023, area="climate", feature=False,
+   ar_t="الزراعة المائية", en_t="Hydroponics",
+   ar_s="تعريف بالزراعة المائية كبديل عملي لإنتاج الغذاء في ظروف شح الأرض والمياه.",
+   en_s="An introduction to hydroponics as a practical route to growing food where land and water are scarce."),
+ dict(slug="rcoy-2023", date="2023-11-21", year=2023, area="climate", feature=False,
+   ar_t="مؤتمر الشباب الإقليمي (RCOY)", en_t="Regional Conference of Youth (RCOY)",
+   ar_s="مشاركة النادي في فعاليات مؤتمر الشباب الإقليمي.",
+   en_s="The club took part in the Regional Conference of Youth."),
+ dict(slug="climate-cafe-2023", date="2023-11-30", year=2023, area="climate", feature=True,
+   ar_t="مقهى المناخ — يوم التفعيل العالمي", en_t="Climate Café — Global Activation Day",
+   ar_s="استضاف النادي مقهى المناخ في قاعة SPACE بالخرطوم، واحداً من خمسين مقهى أُقيمت حول العالم في اليوم نفسه، بالتعاون مع منظمة Force of Nature.",
+   en_s="The club hosted a Climate Café at SPACE hall in Khartoum — one of fifty held worldwide that day, in collaboration with Force of Nature.",
+   shots=[("climate-cafe-team.jpg","الفريق المنظم أمام ملصق الفعالية","The organising team at the event poster"),
+          ("certificates.jpg","مشاركون بشهاداتهم في ختام اليوم","Participants with their certificates at the close of the day"),
+          ("community-session.jpg","جلسة مفتوحة جمعت طلاباً ومهنيين وأفراداً من المجتمع","An open session bringing together students, professionals and community members")]),
+ dict(slug="port-sudan-2023", date="2023-12-02", year=2023, area="education", feature=True,
+   ar_t="لقاء شباب بورتسودان", en_t="Port Sudan youth gathering",
+   ar_s="بعد النزوح من الخرطوم، اجتمع في أمسية الخميس بمدينة بورتسودان مجموعة من الشباب والمهتمين بالبيئة — دليل على أن عمل النادي لم يتوقف.",
+   en_s="After displacement from Khartoum, a Thursday evening gathering of young people and environmental practitioners in Port Sudan — evidence that the club's work did not stop."),
+ dict(slug="cjn-mena-2024", date="2024-04-27", year=2024, area="climate", feature=True,
+   ar_t="الانضمام إلى شبكة العدالة المناخية (CJN-MENA)",
+   en_t="Joined the Climate Justice Network (CJN-MENA)",
+   ar_s="انضم النادي إلى شبكة العدالة المناخية للشرق الأوسط وشمال أفريقيا.",
+   en_s="The club joined the Climate Justice Network for the Middle East and North Africa."),
+]
+
+AR_MONTH = {1:"يناير",2:"فبراير",3:"مارس",4:"أبريل",5:"مايو",6:"يونيو",7:"يوليو",
+            8:"أغسطس",9:"سبتمبر",10:"أكتوبر",11:"نوفمبر",12:"ديسمبر"}
+EN_MONTH = {1:"January",2:"February",3:"March",4:"April",5:"May",6:"June",7:"July",
+            8:"August",9:"September",10:"October",11:"November",12:"December"}
+def fmt_date(iso):
+    y,m,d = (int(x) for x in iso.split("-"))
+    return f"{d} {AR_MONTH[m]} {y}", f"{d} {EN_MONTH[m]} {y}"
+
+NAV = [("index.html","الرئيسية","Home"), ("about.html","من نحن","About"),
+       ("focus.html","مجالات عملنا","Focus"), ("work.html","أعمالنا","Our work"),
+       ("partners.html","شركاؤنا","Partners"), ("governance.html","الحوكمة","Governance"),
+       ("contact.html","تواصل","Contact")]
+
+# ── shell ──────────────────────────────────────────────────────────────────
+def page(slug, title_ar, title_en, body, desc_ar="", depth=0):
+    r = "../" * depth
+    nav = "".join(
+        f'<a href="{r}{h}"{" aria-current=\"page\"" if h==slug else ""} '
+        f'data-ar="{esc(a)}" data-en="{esc(e)}">{esc(a)}</a>' for h,a,e in NAV)
+    foot_nav = "".join(
+        f'<a href="{r}{h}" data-ar="{esc(a)}" data-en="{esc(e)}">{esc(a)}</a>' for h,a,e in NAV)
+    return f"""<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title_ar)} — {esc(title_en)} | WESC</title>
+<meta name="description" content="{esc(desc_ar)}">
+<link rel="icon" href="{r}assets/brand/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="{r}assets/brand/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{r}assets/css/site.css">
+</head>
+<body>
+<div id="splash" hidden><img src="{r}assets/brand/logo-mark.png" alt=""></div>
+<a class="skip" href="#main" data-ar="تخطَّ إلى المحتوى" data-en="Skip to content">تخطَّ إلى المحتوى</a>
+
+<header class="top">
+  <div class="shell top-in">
+    <a class="brand" href="{r}index.html">
+      <img src="{r}assets/brand/emblem.png" alt="">
+      <span class="brand-txt">
+        <b data-ar="النادي العلمي للمياه والبيئة" data-en="Water &amp; Environment">النادي العلمي للمياه والبيئة</b>
+        <span data-ar="Water &amp; Environment Scientific Club" data-en="Scientific Club">Water &amp; Environment Scientific Club</span>
+      </span>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="القائمة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="nav" id="nav">{nav}</nav>
+    <button class="lang" id="lang" type="button">English</button>
+  </div>
+</header>
+
+<main id="main">
+{body}
+</main>
+
+<footer class="foot">
+  <div class="shell foot-in">
+    <div>
+      <img src="{r}assets/brand/logo-light.png" alt="Water &amp; Environment Scientific Club">
+      <nav>{foot_nav}</nav>
+    </div>
+    <div>
+      <p data-ar="الخرطوم بحري، السودان" data-en="Khartoum North, Sudan">الخرطوم بحري، السودان</p>
+      <p><a href="mailto:info@wesc-sudan.org">info@wesc-sudan.org</a></p>
+      <p class="fine" data-ar="النص العربي هو النص المعتمد." data-en="The Arabic text is the operative version.">النص العربي هو النص المعتمد.</p>
+    </div>
+  </div>
+</footer>
+<script src="{r}assets/js/site.js"></script>
+</body>
+</html>"""
+
+def phead(ar_t, en_t, ar_p, en_p, crumb_ar="الرئيسية", crumb_en="Home", r=""):
+    return f"""<section class="phead"><div class="shell">
+  <p class="crumb"><a href="{r}index.html" data-ar="{esc(crumb_ar)}" data-en="{esc(crumb_en)}">{esc(crumb_ar)}</a></p>
+  {T(ar_t, en_t, "h1")}
+  {T(ar_p, en_p)}
+</div></section>"""
+
+# ── pages ──────────────────────────────────────────────────────────────────
+def home():
+    feats = [a for a in ACTIVITIES if a["feature"]][-4:][::-1]
+    rows = ""
+    for a in feats:
+        da, de = fmt_date(a["date"])
+        rows += f"""<li><a class="item" href="work/{a['slug']}.html">
+      <span class="when" data-ar="{esc(da)}" data-en="{esc(de)}">{esc(da)}</span>
+      <span>{T(a['ar_t'], a['en_t'], 'h3')}{T(a['ar_s'], a['en_s'])}</span>
+      <span class="tag t-{a['area']}" data-ar="{esc(AREAS[a['area']][0])}" data-en="{esc(AREAS[a['area']][1])}">{esc(AREAS[a['area']][0])}</span>
+    </a></li>"""
+
+    body = f"""
+<section class="hero">
+  <div class="hero-copy">
+    <p class="kicker">
+      <span data-ar="الخرطوم بحري، السودان" data-en="Khartoum North, Sudan">الخرطوم بحري، السودان</span>
+      <span class="hair"></span><span data-ar="منذ ٢٠٢٢" data-en="Since 2022">منذ ٢٠٢٢</span>
+    </p>
+    <h1 data-ar="حين توقّفت محطات التنقية، لم نتوقّف." data-en="When the treatment plants stopped, we did not.">حين توقّفت محطات التنقية، لم نتوقّف.</h1>
+    {T("نحن مهندسو مياه وبيئة شباب في السودان. بدأنا جمعية طلابية في جامعة السودان للعلوم والتكنولوجيا، وواصلنا العمل بعد الحرب — في الخرطوم ثم بورتسودان.",
+       "We are young water and environmental engineers in Sudan. We began as a student society at Sudan University of Science and Technology, and kept working through the war — in Khartoum, then Port Sudan.",
+       "p", "hero-sub")}
+    <div class="cta">
+      <a class="btn btn-pri" href="work.html" data-ar="أعمالنا" data-en="Our work">أعمالنا</a>
+      <a class="btn btn-ghost" href="about.html" data-ar="من نحن" data-en="About us">من نحن</a>
+    </div>
+  </div>
+  <figure class="hero-shot"><img src="assets/img/workshop-discussion.jpg" alt=""></figure>
+</section>
+
+<section class="strip"><div class="shell strip-in">
+  <p class="strip-fig" dir="ltr">50</p>
+  <div>
+    {T("في ٣٠ نوفمبر ٢٠٢٣ استضفنا مقهى المناخ في الخرطوم — واحداً من خمسين مقهى أُقيمت حول العالم في اليوم نفسه.",
+       "On 30 November 2023 we hosted a Climate Café in Khartoum — one of fifty held around the world on the same day.", "p", "strip-txt")}
+    {T("بالتعاون مع منظمة Force of Nature", "In collaboration with Force of Nature", "p", "strip-note")}
+  </div>
+</div></section>
+
+<section class="band"><div class="shell">
+  <div class="head2">{T("مجالات عملنا","What we work on","h2")}
+    {T("بدأ النادي داخل الكلية، ويعمل اليوم مع المجتمع المحيط في ثلاثة مجالات.",
+       "The club began inside the college and now works with the wider community across three areas.","p","lede")}</div>
+  <ul class="areas">
+    <li>{T("المناخ والطاقة المتجددة","Climate and renewable energy","h3")}
+      {T("العمل المناخي الذي يقوده الشباب، وبدائل الطاقة العملية للمجتمعات التي تعيش بلا شبكة كهرباء موثوقة.",
+         "Youth-led climate work, and practical energy alternatives for communities without a reliable grid.")}
+      <a href="focus.html#climate" data-ar="اقرأ المزيد" data-en="Read more">اقرأ المزيد</a></li>
+    <li>{T("التعليم والتدريب البيئي","Environmental education and training","h3")}
+      {T("تدريب الطلاب لدخول سوق العمل، وورش عامة ترفع وعي المجتمع بقضايا المياه والبيئة.",
+         "Training students for the job market, and public workshops on water and environmental issues.")}
+      <a href="focus.html#education" data-ar="اقرأ المزيد" data-en="Read more">اقرأ المزيد</a></li>
+    <li>{T("النفايات والتلوث","Waste and pollution","h3")}
+      {T("معالجة النفايات الصلبة والبلاستيك وتلوث المياه كمشكلة صحة عامة، لا كقضية بيئية مجردة.",
+         "Treating solid waste, plastics and water pollution as a public-health problem, not an abstract environmental one.")}
+      <a href="focus.html#waste" data-ar="اقرأ المزيد" data-en="Read more">اقرأ المزيد</a></li>
+  </ul>
+</div></section>
+
+<section class="band navy"><div class="shell">
+  <div class="head2">{T("مختارات من أعمالنا","Selected work","h2")}
+    {T("سجلّ موثّق بالتواريخ منذ ٢٠٢٢.","A dated record going back to 2022.","p","lede")}</div>
+  <ul class="items">{rows}</ul>
+  <p style="margin-top:2rem"><a class="btn btn-pri" href="work.html" data-ar="السجل الكامل" data-en="The full record">السجل الكامل</a></p>
+</div></section>
+
+<section class="band rule"><div class="shell split">
+  <figure class="shot"><img src="assets/img/community-session.jpg" alt="" loading="lazy">
+    {T("جلسة مجتمعية في قاعة SPACE، الخرطوم، نوفمبر ٢٠٢٣","A community session at SPACE hall, Khartoum, November 2023","figcaption")}</figure>
+  <div>
+    <div class="head2">{T("منظمة تقودها نساء","A women-led organisation","h2")}
+      {T("النادي تقوده نساء، ويعمل ببنية مزدوجة: فرع جامعي معترف به داخل الكلية، وذراع مجتمعي يعمل ويجمع التمويل خارج أسوار الجامعة.",
+         "The club is women-led and works through a dual structure: a faculty-recognised chapter inside the college, and a community arm that works and raises funds beyond the university walls.","p","lede")}</div>
+    <a class="btn btn-blue" href="governance.html" data-ar="كيف ننتظم" data-en="How we are governed">كيف ننتظم</a>
+  </div>
+</div></section>
+"""
+    return page("index.html", "النادي العلمي للمياه والبيئة", "Water & Environment Scientific Club", body,
+                "منظمة شبابية تقودها نساء في الخرطوم بحري، السودان — المناخ والمياه والتلوث.")
+
+def about():
+    body = phead("من نحن","About us",
+      "جمعية علمية طلابية تأسست في ٥ مايو ٢٠٢٢، وأصبحت منظمة شبابية تعمل مع مجتمعها.",
+      "A student scientific association founded on 5 May 2022 that became a youth organisation working with its community.") + f"""
+<section class="band"><div class="shell split">
+  <div>
+    <div class="head2">{T("البداية داخل الكلية","It began inside the college","h2")}</div>
+    {T("تأسس النادي في ٥ مايو ٢٠٢٢ على يد محمد موسى، ليجمع طلاب كلية هندسة موارد المياه والهندسة البيئية بجامعة السودان للعلوم والتكنولوجيا، ويوفر لهم التدريب والتأهيل اللازمين لدخول سوق العمل.",
+       "The club was founded on 5 May 2022 by Mohamed Musa to bring together students of the College of Water Resources Engineering and Environmental Engineering at Sudan University of Science and Technology, and to give them the training and preparation they need to enter the job market.")}
+    <p style="height:1rem"></p>
+    {T("في عامه الأول أقام النادي برنامجاً تنويرياً لطلاب المستوى الأول، وعقد أول جمعية عمومية، وأنتج سلسلة Point of View، وشارك في أسبوع العلوم العربي، ثم نظّم يوماً للبحث العلمي في مارس ٢٠٢٣.",
+       "In its first year the club ran an induction programme for first-year students, held its first general assembly, produced the Point of View series, took part in Arab Science Week, and organised a scientific research day in March 2023.")}
+  </div>
+  <figure class="shot"><img src="assets/img/workshop-discussion.jpg" alt="" loading="lazy"></figure>
+</div></section>
+
+<section class="band navy"><div class="shell">
+  <div class="head2">{T("ثم جاءت الحرب","Then came the war","h2")}
+  {T("في أبريل ٢٠٢٣ توقفت الجامعة، وخرجت معظم محطات التنقية عن الخدمة، ونزح الناس إلى مناطق بلا بنية تحتية للمياه. تحوّل النادي من جمعية داخل الحرم الجامعي إلى مجموعة مهندسين ينشرون إرشادات عملية لمن لا تصله مياه معالجة.",
+     "In April 2023 the university stopped, most treatment plants went out of service, and people were displaced to areas with no water infrastructure. The club changed from a campus society into a group of engineers publishing practical guidance for people with no treated water.","p","lede")}</div>
+  <dl class="facts">
+    <div><dt data-ar="يوليو ٢٠٢٣" data-en="July 2023">يوليو ٢٠٢٣</dt>
+      <dd data-ar="إرشادات تنقية مياه الشرب ببذور المورينجا، والبامية والصبار والحلبة." data-en="Guidance on purifying drinking water with Moringa seeds, okra, cactus and fenugreek.">إرشادات تنقية مياه الشرب ببذور المورينجا، والبامية والصبار والحلبة.</dd></div>
+    <div><dt data-ar="أغسطس ٢٠٢٣" data-en="August 2023">أغسطس ٢٠٢٣</dt>
+      <dd data-ar="سلسلة عن الكارثة المزدوجة — الحرب وموسم الأمطار — والمخاطر الصحية للفيضانات." data-en="A series on the double disaster — war and the rainy season — and the health risks of flooding.">سلسلة عن الكارثة المزدوجة — الحرب وموسم الأمطار — والمخاطر الصحية للفيضانات.</dd></div>
+    <div><dt data-ar="نوفمبر ٢٠٢٣" data-en="November 2023">نوفمبر ٢٠٢٣</dt>
+      <dd data-ar="مقهى المناخ في الخرطوم، ضمن خمسين مقهى حول العالم في اليوم نفسه." data-en="A Climate Café in Khartoum, among fifty worldwide on the same day.">مقهى المناخ في الخرطوم، ضمن خمسين مقهى حول العالم في اليوم نفسه.</dd></div>
+    <div><dt data-ar="ديسمبر ٢٠٢٣" data-en="December 2023">ديسمبر ٢٠٢٣</dt>
+      <dd data-ar="لقاء شباب في بورتسودان بعد النزوح — العمل لم يتوقف." data-en="A youth gathering in Port Sudan after displacement — the work did not stop.">لقاء شباب في بورتسودان بعد النزوح — العمل لم يتوقف.</dd></div>
+  </dl>
+</div></section>
+
+<section class="band"><div class="shell">
+  <div class="head2">{T("رؤيتنا ورسالتنا","Vision and mission","h2")}</div>
+  <dl class="facts">
+    <div><dt data-ar="رؤيتنا" data-en="Vision">رؤيتنا</dt>
+      <dd data-ar="تدريب مهندسي موارد مياه وهندسة بيئية مؤهلين يساعدون في بناء مستقبل السودان والعالم." data-en="To train qualified water resources and environmental engineers who help build the future of Sudan and the world.">تدريب مهندسي موارد مياه وهندسة بيئية مؤهلين يساعدون في بناء مستقبل السودان والعالم.</dd></div>
+    <div><dt data-ar="رسالتنا" data-en="Mission">رسالتنا</dt>
+      <dd data-ar="تعريف المجتمع بكلية هندسة المياه والبيئة، وتدريب الطلاب وتأهيلهم، ورفع وعي المجتمع بقضايا البيئة والمناخ، والتعاون مع الجهات العاملة في هذا المجال." data-en="Introducing the College of Water and Environmental Engineering to the public, training and preparing students, raising community awareness of environmental and climate issues, and working with organisations active in the field.">تعريف المجتمع بكلية هندسة المياه والبيئة، وتدريب الطلاب وتأهيلهم، ورفع وعي المجتمع بقضايا البيئة والمناخ، والتعاون مع الجهات العاملة في هذا المجال.</dd></div>
+  </dl>
+  {NOTE_ON}<p class="note" style="margin-top:1.6rem" data-ar="‹ تُحدَّث الرؤية والرسالة من الدستور عند اعتماده ›" data-en="‹ Vision and mission to be updated from the constitution once adopted ›">‹ تُحدَّث الرؤية والرسالة من الدستور عند اعتماده ›</p>{NOTE_OFF}
+</div></section>
+"""
+    return page("about.html","من نحن","About us", body)
+
+def focus():
+    blocks = [
+      ("climate","المناخ والطاقة المتجددة","Climate and renewable energy",
+       "نعمل على العمل المناخي الذي يقوده الشباب، وعلى بدائل الطاقة العملية للمجتمعات التي تعيش بلا شبكة كهرباء موثوقة. يشمل ذلك المشاركة في المنصات الإقليمية والدولية — مؤتمر الشباب الإقليمي، شبكة العدالة المناخية للشرق الأوسط وشمال أفريقيا — ونقل ما يُناقَش هناك إلى سياق سوداني.",
+       "We work on youth-led climate action and on practical energy alternatives for communities living without a reliable grid. That includes taking part in regional and international platforms — the Regional Conference of Youth, the Climate Justice Network for the Middle East and North Africa — and translating what is discussed there into a Sudanese context.",
+       "workshop-discussion.jpg"),
+      ("education","التعليم والتدريب البيئي","Environmental education and training",
+       "تأسس النادي لتدريب الطلاب وتأهيلهم لدخول سوق العمل، وما زال هذا جوهر عمله: برامج تنويرية، وأيام بحث علمي، ومحاضرات مفتوحة، وسلاسل محتوى. بعد الحرب امتد هذا العمل إلى خارج الحرم الجامعي، إلى من يحتاج المعرفة العملية الآن.",
+       "The club was founded to train students and prepare them for work, and that remains its core: induction programmes, research days, open lectures and content series. Since the war this has reached beyond the campus, to people who need practical knowledge now.",
+       "certificates.jpg"),
+      ("waste","النفايات والتلوث","Waste and pollution",
+       "نتعامل مع النفايات الصلبة والبلاستيك وتلوث المياه كمشكلة صحة عامة. في ظروف الحرب والفيضانات، الفارق بين مياه نظيفة ومياه ملوثة هو الفارق بين الصحة والمرض — ولهذا نشرنا إرشادات تنقية عملية ومخاطر الفيضانات الصحية.",
+       "We treat solid waste, plastics and water pollution as a public-health problem. Under war and flooding, the difference between clean and contaminated water is the difference between health and illness — which is why we published practical purification guidance and flood health risks.",
+       "community-session.jpg"),
+    ]
+    out = phead("مجالات عملنا","What we work on",
+      "ثلاثة مجالات، كلها مرتبطة بالمياه والصحة العامة في السودان.",
+      "Three areas, all tied to water and public health in Sudan.")
+    for i,(aid, ar_t, en_t, ar_b, en_b, img) in enumerate(blocks):
+        items = [a for a in ACTIVITIES if a["area"]==aid]
+        rows = ""
+        for a in sorted(items, key=lambda x:x["date"], reverse=True)[:4]:
+            da,de = fmt_date(a["date"])
+            rows += f"""<li><a class="item" href="work/{a['slug']}.html">
+              <span class="when" data-ar="{esc(da)}" data-en="{esc(de)}">{esc(da)}</span>
+              <span>{T(a['ar_t'],a['en_t'],'h3')}</span></a></li>"""
+        cls = "band navy" if i==1 else ("band" if i==0 else "band rule")
+        flip = " flip" if i==1 else ""
+        out += f"""<section class="{cls}" id="{aid}"><div class="shell split{flip}">
+          <figure class="shot"><img src="assets/img/{img}" alt="" loading="lazy"></figure>
+          <div><div class="head2">{T(ar_t,en_t,"h2")}{T(ar_b,en_b,"p","lede")}</div>
+            <ul class="items">{rows}</ul></div>
+        </div></section>"""
+    return page("focus.html","مجالات عملنا","What we work on", out)
+
+NOTE_GAP = ('{NOTE_ON}<p class="note" data-ar="‹ ما بعد ٢٠٢٤ — يُضاف هنا ›" '
+            'data-en="‹ From 2024 onward — to be added here ›">‹ ما بعد ٢٠٢٤ — يُضاف هنا ›</p>{NOTE_OFF}'
+            if DRAFT_NOTES else '')
+
+def work():
+    by_year = {}
+    for a in sorted(ACTIVITIES, key=lambda x:x["date"], reverse=True):
+        by_year.setdefault(a["year"], []).append(a)
+    sections = ""
+    for y in sorted(by_year, reverse=True):
+        rows = ""
+        for a in by_year[y]:
+            da,de = fmt_date(a["date"])
+            rows += f"""<li data-area="{a['area']}"><a class="item" href="work/{a['slug']}.html">
+              <span class="when" data-ar="{esc(da)}" data-en="{esc(de)}">{esc(da)}</span>
+              <span>{T(a['ar_t'],a['en_t'],'h3')}{T(a['ar_s'],a['en_s'])}</span>
+              <span class="tag t-{a['area']}" data-ar="{esc(AREAS[a['area']][0])}" data-en="{esc(AREAS[a['area']][1])}">{esc(AREAS[a['area']][0])}</span>
+            </a></li>"""
+        n = len(by_year[y])
+        sections += f"""<div class="yearhead"><b dir="ltr">{y}</b>
+          <span data-ar="{n} نشاط" data-en="{n} activities">{n} نشاط</span></div>
+          <ul class="items">{rows}</ul>"""
+    fb = ('<div class="filters">'
+          '<button aria-pressed="true" data-filter="all" data-ar="الكل" data-en="All">الكل</button>'
+          + "".join(f'<button aria-pressed="false" data-filter="{k}" data-ar="{esc(v[0])}" data-en="{esc(v[1])}">{esc(v[0])}</button>'
+                    for k,v in AREAS.items()) + "</div>")
+    body = phead("أعمالنا","Our work",
+      "كل ما قام به النادي منذ تأسيسه، بالتواريخ. ما بعد أبريل ٢٠٢٤ قيد الإضافة.",
+      "Everything the club has done since it was founded, with dates. Entries after April 2024 are still being added.") + f"""
+<section class="band"><div class="shell">{fb}{sections}
+  {NOTE_ON}<p class="note" style="margin-top:2.4rem" data-ar="‹ أنشطة ما بعد أبريل ٢٠٢٤ تُضاف هنا ›" data-en="‹ Activities after April 2024 will be added here ›">‹ أنشطة ما بعد أبريل ٢٠٢٤ تُضاف هنا ›</p>{NOTE_OFF}
+</div></section>"""
+    return page("work.html","أعمالنا","Our work", body)
+
+def activity_page(a):
+    da, de = fmt_date(a["date"])
+    shots = ""
+    for img, cap_ar, cap_en in a.get("shots", []):
+        shots += f"""<figure class="shot"><img src="../assets/img/{img}" alt="" loading="lazy">{T(cap_ar, cap_en, "figcaption")}</figure>"""
+    gallery = f'<div class="gallery">{shots}</div>' if shots else ""
+    rel = [x for x in ACTIVITIES if x["area"]==a["area"] and x["slug"]!=a["slug"]][:3]
+    rows = ""
+    for x in rel:
+        xa,xe = fmt_date(x["date"])
+        rows += f"""<li><a class="item" href="{x['slug']}.html">
+          <span class="when" data-ar="{esc(xa)}" data-en="{esc(xe)}">{esc(xa)}</span>
+          <span>{T(x['ar_t'],x['en_t'],'h3')}</span></a></li>"""
+    body = f"""<section class="phead"><div class="shell">
+  <p class="crumb"><a href="../work.html" data-ar="أعمالنا" data-en="Our work">أعمالنا</a></p>
+  {T(a['ar_t'], a['en_t'], 'h1')}
+  <p class="crumb" style="margin:1rem 0 0">
+    <span data-ar="{esc(da)}" data-en="{esc(de)}">{esc(da)}</span>
+    <span class="hair"></span>
+    <span data-ar="{esc(AREAS[a['area']][0])}" data-en="{esc(AREAS[a['area']][1])}">{esc(AREAS[a['area']][0])}</span></p>
+</div></section>
+<section class="band"><div class="shell">
+  <div style="max-width:62ch">{T(a['ar_s'], a['en_s'], 'p', 'lede')}</div>
+  {gallery}
+  {NOTE_ON}<p class="note" style="margin-top:2.4rem" data-ar="‹ النص الكامل وأعداد المشاركين — تُضاف من أرشيف النادي ›" data-en="‹ Full account and participant numbers — to come from the club's archive ›">‹ النص الكامل وأعداد المشاركين — تُضاف من أرشيف النادي ›</p>{NOTE_OFF}
+</div></section>
+<section class="band navy"><div class="shell">
+  <div class="head2">{T("من المجال نفسه","From the same area","h2")}</div>
+  <ul class="items">{rows}</ul>
+</div></section>"""
+    return page("work.html", a["ar_t"], a["en_t"], body, depth=1)
+
+def partners():
+    P = [("عضوية","Membership","شبكة العدالة المناخية للشرق الأوسط وشمال أفريقيا","Climate Justice Network for the MENA region",
+          "انضم النادي إلى الشبكة في أبريل ٢٠٢٤.","The club joined the network in April 2024."),
+         ("شريك منفّذ","Delivery partner","Force of Nature","Force of Nature",
+          "منظمة شبابية بريطانية تعمل على المناخ والصحة النفسية؛ أقيم مقهى المناخ ٢٠٢٣ بالتعاون معها ضمن برنامجها العالمي.",
+          "A UK youth climate organisation; the 2023 Climate Café was held with them as part of their global programme."),
+         ("الجهة المضيفة","Host institution","جامعة السودان للعلوم والتكنولوجيا — كلية هندسة موارد المياه والهندسة البيئية","Sudan University of Science and Technology — College of Water Resources and Environmental Engineering",
+          "الكلية التي تأسس فيها النادي، ويعمل بداخلها كفرع معترف به.","The college where the club was founded and operates as a recognised chapter."),
+         ("الجهة الحاملة للميزانية","Fiscal sponsor","منظمة سودانية مسجّلة","A registered Sudanese NGO",
+          "منظمة سودانية مسجّلة وافقت على استلام وإدارة التمويل نيابة عن النادي حتى يكتمل تسجيله.",
+          "A registered Sudanese NGO that has agreed to receive and administer funding on the club's behalf until its own registration is complete.")]
+    cards = ""
+    for role_ar, role_en, n_ar, n_en, d_ar, d_en in P:
+        slot = ('<div class="logoslot" data-ar="شعار الشريك" data-en="partner logo">شعار الشريك</div>'
+                if DRAFT_NOTES else '')
+        cards += f"""<li>
+          {slot}
+          {T(role_ar, role_en, "p", "role")}
+          {T(n_ar, n_en, "h3")}
+          {T(d_ar, d_en)}
+        </li>"""
+    body = phead("شركاؤنا","Partners",
+      "الجهات التي نعمل معها، وما يربطنا بكل منها.",
+      "The organisations we work with, and what each relationship is.") + f"""
+<section class="band"><div class="shell"><ul class="partners">{cards}</ul>
+  {NOTE_ON}<p class="note" style="margin-top:2rem" data-ar="‹ تُضاف شعارات الشركاء بعد الحصول على إذن الاستخدام ›" data-en="‹ Partner logos to be added once permission to display them is confirmed ›">‹ تُضاف شعارات الشركاء بعد الحصول على إذن الاستخدام ›</p>{NOTE_OFF}
+</div></section>"""
+    return page("partners.html","شركاؤنا","Partners", body)
+
+def governance():
+    docs = [("الدستور","Constitution","الوثيقة التأسيسية للنادي","The club's founding document","قيد الإعداد","In preparation"),
+            ("السياسات","Policies","حماية، مالية، وحوكمة","Safeguarding, finance and governance","قيد الإعداد","In preparation"),
+            ("الخطة الاستراتيجية","Strategic plan","أولويات النادي وأهدافه","The club's priorities and goals","قيد الإعداد","In preparation")]
+    rows = ""
+    for a,e,sa,se,st_a,st_e in docs:
+        rows += f"""<li><div><b data-ar="{esc(a)}" data-en="{esc(e)}">{esc(a)}</b>
+          <small data-ar="{esc(sa)}" data-en="{esc(se)}">{esc(sa)}</small></div>
+          <span class="state" data-ar="{esc(st_a)}" data-en="{esc(st_e)}">{esc(st_a)}</span></li>"""
+    body = phead("الحوكمة","Governance",
+      "نذكر وضعنا صراحةً، لأن الشفافية أسهل من التفسير لاحقاً.",
+      "We state our position openly, because transparency is easier than explaining later.") + f"""
+<section class="band"><div class="shell">
+  <dl class="facts">
+    <div><dt data-ar="البنية" data-en="Structure">البنية</dt>
+      <dd data-ar="فرع جامعي معترف به داخل كلية هندسة المياه والبيئة، إلى جانب ذراع مجتمعي يعمل ويجمع التمويل خارج أسوار الجامعة." data-en="A faculty-recognised chapter inside the College of Water and Environmental Engineering, alongside a community arm that works and raises funds beyond the university walls.">فرع جامعي معترف به داخل كلية هندسة المياه والبيئة، إلى جانب ذراع مجتمعي يعمل ويجمع التمويل خارج أسوار الجامعة.</dd></div>
+    <div><dt data-ar="القيادة" data-en="Leadership">القيادة</dt>
+      <dd data-ar="النادي تقوده نساء. يتراوح عدد النشطين حالياً بين ٥ و١٥ عضواً." data-en="The club is women-led. Between 5 and 15 members are currently active.">النادي تقوده نساء. يتراوح عدد النشطين حالياً بين ٥ و١٥ عضواً.</dd></div>
+    <div><dt data-ar="التسجيل" data-en="Registration">التسجيل</dt>
+      <dd data-ar="النادي غير مسجّل رسمياً حتى الآن. توجد منظمة سودانية مسجّلة وافقت على أن تكون الجهة الحاملة للميزانية عند الحصول على تمويل." data-en="The club is not yet formally registered. A registered Sudanese NGO has agreed to act as budget holder should funding be awarded.">النادي غير مسجّل رسمياً حتى الآن. توجد منظمة سودانية مسجّلة وافقت على أن تكون الجهة الحاملة للميزانية عند الحصول على تمويل.</dd></div>
+    <div><dt data-ar="اللغة" data-en="Language">اللغة</dt>
+      <dd data-ar="وثائق النادي ثنائية اللغة، والنص العربي هو النص المعتمد." data-en="The club's documents are bilingual; the Arabic text is the operative version.">وثائق النادي ثنائية اللغة، والنص العربي هو النص المعتمد.</dd></div>
+  </dl>
+</div></section>
+<section class="band navy"><div class="shell">
+  <div class="head2">{T("الوثائق","Documents","h2")}
+  {T("تُنشر هنا بالعربية والإنجليزية فور اعتمادها.","Published here in Arabic and English as soon as they are adopted.","p","lede")}</div>
+  <ul class="docs">{rows}</ul>
+</div></section>
+<section class="band rule"><div class="shell">
+  <div class="head2">{T("الفريق","The team","h2")}</div>
+  {NOTE_ON}<p class="note" data-ar="‹ أسماء القيادة وأدوارهنّ وصورهنّ — تُنشر بموافقتهنّ ›" data-en="‹ Leadership names, roles and photographs — published with their consent ›">‹ أسماء القيادة وأدوارهنّ وصورهنّ — تُنشر بموافقتهنّ ›</p>{NOTE_OFF}
+</div></section>"""
+    return page("governance.html","الحوكمة","Governance", body)
+
+def contact():
+    body = phead("تواصل معنا","Get in touch",
+      "للشراكات، أو الانضمام، أو أي سؤال عن عملنا.",
+      "For partnerships, to join, or any question about our work.") + f"""
+<section class="band navy"><div class="shell"><div class="contact">
+  <div>{T("البريد","Email","h3")}<p><a href="mailto:info@wesc-sudan.org">info@wesc-sudan.org</a></p></div>
+  <div>{T("الهاتف","Phone","h3")}<p><a href="tel:+249999069922" dir="ltr">099 906 9922</a></p></div>
+  <div>{T("الموقع","Location","h3")}{T("الخرطوم بحري، السودان","Khartoum North, Sudan")}</div>
+  <div>{T("على الشبكات","Elsewhere","h3")}<p class="links">
+    <a href="https://www.facebook.com/WESC.SUST" rel="noopener">Facebook</a>
+    <a href="https://www.linkedin.com/company/wesc-sust/" rel="noopener">LinkedIn</a></p></div>
+</div></div></section>
+<section class="band"><div class="shell">
+  <div class="head2">{T("هل تريد الانضمام؟","Want to join?","h2")}
+  {T("النادي مفتوح لطلاب الكلية ولمن يعمل على قضايا المياه والبيئة في السودان. راسلنا وأخبرنا بما تودّ العمل عليه.",
+     "The club is open to students of the college and to anyone working on water and environmental issues in Sudan. Write to us and tell us what you would like to work on.","p","lede")}</div>
+  <a class="btn btn-blue" href="mailto:info@wesc-sudan.org" data-ar="راسلنا" data-en="Email us">راسلنا</a>
+</div></section>"""
+    return page("contact.html","تواصل معنا","Get in touch", body)
+
+# ── emit ───────────────────────────────────────────────────────────────────
+NOTE_ON  = "" if DRAFT_NOTES else "<!--"
+NOTE_OFF = "" if DRAFT_NOTES else "-->"
+
+def main():
+    (OUT/"work").mkdir(parents=True, exist_ok=True)
+    files = {"index.html": home(), "about.html": about(), "focus.html": focus(),
+             "work.html": work(), "partners.html": partners(),
+             "governance.html": governance(), "contact.html": contact()}
+    for a in ACTIVITIES:
+        files[f"work/{a['slug']}.html"] = activity_page(a)
+    for name, content in files.items():
+        p = OUT/name; p.write_text(content, encoding="utf-8")
+    print(f"built {len(files)} pages into {OUT}")
+    for n in sorted(files): print("  ", n)
+
+if __name__ == "__main__":
+    main()
