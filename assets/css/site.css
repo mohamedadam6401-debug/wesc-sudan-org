@@ -338,3 +338,39 @@ html[lang="ar"] .en-only{ display:none }
 .ddid{margin:0;padding-inline-start:1.1rem;display:grid;gap:.55rem}
 .ddid li p{margin:0;font-size:.94rem;line-height:1.65}
 @media (min-width:900px){.dhead{padding:1.7rem 2rem}}
+
+/* ── accessibility: skip link ────────────────────────────────────── */
+.skip{position:absolute;inset-inline-start:-9999px;top:0;z-index:200;background:var(--navy);color:#fff;padding:.85rem 1.3rem;border-radius:0 0 8px 0;font-size:.92rem}
+.skip:focus{inset-inline-start:0}
+:focus-visible{outline:3px solid var(--blue-mid);outline-offset:2px}
+
+/* ── sticky header that condenses on scroll ──────────────────────── */
+.top{position:sticky;top:0;z-index:90;transition:box-shadow .25s ease,padding .25s ease,background .25s ease}
+body.scrolled .top{box-shadow:0 2px 18px rgba(7,34,77,.1);backdrop-filter:saturate(1.4) blur(8px)}
+
+/* ── previous / next pager ───────────────────────────────────────── */
+.pager{border-top:1px solid #dde4ee;background:var(--paper)}
+.pager-in{display:grid;gap:1px;grid-template-columns:1fr 1fr;background:#dde4ee;border-inline:1px solid #dde4ee}
+.pg{display:block;padding:1.5rem 1.7rem;background:var(--paper);text-decoration:none;transition:background .2s ease}
+.pg:hover{background:#fff}
+.pg-d{display:block;font-size:.76rem;color:var(--blue-mid);margin-bottom:.4rem;font-weight:600}
+.pg-t{display:block;font-size:1rem;color:var(--navy);font-weight:600;line-height:1.5}
+.pg-next{text-align:start}
+.pg-prev{text-align:end}
+@media (max-width:640px){.pager-in{grid-template-columns:1fr}.pg-prev,.pg-next{text-align:start}}
+
+/* ── back to top ─────────────────────────────────────────────────── */
+.totop{position:fixed;inset-block-end:1.4rem;inset-inline-end:1.4rem;z-index:95;width:46px;height:46px;border:0;border-radius:50%;background:var(--navy);color:#fff;font-size:1.15rem;cursor:pointer;box-shadow:0 4px 16px rgba(7,34,77,.26);transition:transform .2s ease,background .2s ease}
+.totop:hover{background:var(--blue);transform:translateY(-2px)}
+.totop[hidden]{display:none}
+
+/* ── lightbox: stepping through the photographs ──────────────────── */
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:1.6rem;cursor:pointer;line-height:1}
+.lb-nav:hover{background:rgba(255,255,255,.26)}
+.lb-prev{inset-inline-start:1.2rem}
+.lb-next{inset-inline-end:1.2rem}
+.lb-count{position:absolute;inset-block-end:1.3rem;inset-inline-start:50%;transform:translateX(-50%);color:#9ec3f3;font-size:.85rem;letter-spacing:.04em}
+@media (max-width:620px){.lb-nav{width:42px;height:42px;font-size:1.3rem}.lb-prev{inset-inline-start:.4rem}.lb-next{inset-inline-end:.4rem}}
+.more-link{margin-top:1.2rem}
+.more-link a{text-decoration:none}
+.more-shots{margin:0;font-size:.9rem;color:var(--blue-mid);font-weight:500}
