@@ -4,9 +4,17 @@ WESC static site generator.
 Content lives in ACTIVITIES and the page builders below; pages are emitted
 into public/. This is the same content model the admin panel will write to.
 """
-import html, os, pathlib, shutil
+import hashlib, html, os, pathlib, shutil
 
 OUT = pathlib.Path(__file__).parent / "public"
+
+def asset_v(rel):
+    """Short content hash, appended to asset URLs so browsers refetch on change."""
+    f = OUT / rel
+    if not f.exists():
+        return "0"
+    return hashlib.sha1(f.read_bytes()).hexdigest()[:8]
+
 
 # Visible "‹ … ›" placeholder notes. True while drafting with Mohamed,
 # False for anything that goes on the public domain.
@@ -293,7 +301,7 @@ def page(slug, title_ar, title_en, body, desc_ar="", depth=0):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/css/site.css">
+<link rel="stylesheet" href="{r}assets/css/site.css?v={asset_v("assets/css/site.css")}">
 </head>
 <body>
 <a class="skip" href="#main" data-ar="تخطَّ إلى المحتوى" data-en="Skip to content">تخطَّ إلى المحتوى</a>
@@ -335,7 +343,7 @@ def page(slug, title_ar, title_en, body, desc_ar="", depth=0):
     </div>
   </div>
 </footer>
-<script src="{r}assets/js/site.js"></script>
+<script src="{r}assets/js/site.js?v={asset_v("assets/js/site.js")}"></script>
 </body>
 </html>"""
 
