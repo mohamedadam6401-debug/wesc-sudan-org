@@ -94,3 +94,36 @@
     });
   }
 })();
+
+/* photo lightbox */
+(function () {
+  var lb = document.getElementById('lb');
+  if (!lb) return;
+  var img = document.getElementById('lbi'),
+      cap = document.getElementById('lbc'),
+      x   = document.getElementById('lbx'),
+      last = null;
+  function lang() { return document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'ar'; }
+  function open(b) {
+    last = b;
+    img.src = b.dataset.full;
+    var t = b.dataset[lang() === 'en' ? 'capEn' : 'capAr'] || '';
+    cap.textContent = t;
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+    x.focus();
+  }
+  function close() {
+    lb.hidden = true; img.src = '';
+    document.body.style.overflow = '';
+    if (last) last.focus();
+  }
+  document.querySelectorAll('.gt-b').forEach(function (b) {
+    b.addEventListener('click', function () { open(b); });
+  });
+  x.addEventListener('click', close);
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !lb.hidden) close();
+  });
+})();

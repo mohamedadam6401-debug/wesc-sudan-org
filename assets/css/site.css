@@ -266,3 +266,53 @@ img{ display:block; max-width:100% }
 [data-en]{ }
 html[lang="en"] .ar-only{ display:none }
 html[lang="ar"] .en-only{ display:none }
+
+/* ── long-form prose ─────────────────────────────────────────────── */
+.prose{max-width:66ch}
+.prose.narrow{max-width:62ch}
+.prose p{margin:0 0 1.15em;line-height:1.85}
+.prose .lede{font-size:1.18rem;line-height:1.7;color:var(--navy);font-weight:500;margin-bottom:1.6em}
+.narrative .head2 h2{max-width:20ch}
+
+/* ── partner logos ───────────────────────────────────────────────── */
+.plogo{height:70px;display:flex;align-items:center;justify-content:flex-start;margin-bottom:1.3rem}
+.plogo img{max-height:70px;max-width:190px;width:auto;height:auto;object-fit:contain}
+.plogo-empty{border-bottom:2px solid var(--drop);width:52px;height:0;margin-bottom:1.6rem}
+.plogo-empty span{display:none}
+
+/* ── photo wall + lightbox ───────────────────────────────────────── */
+.gwall{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.gt{margin:0}
+.gt-b{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:10px;overflow:hidden;line-height:0}
+.gt-b img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .45s ease,filter .45s ease}
+.gt-b:hover img,.gt-b:focus-visible img{transform:scale(1.04);filter:saturate(1.08)}
+.gt-b:focus-visible{outline:3px solid var(--blue-mid);outline-offset:3px}
+.gt figcaption{font-size:.84rem;color:#50607a;margin-top:.5rem;line-height:1.5}
+.lb{position:fixed;inset:0;z-index:120;background:rgba(7,34,77,.94);display:flex;align-items:center;justify-content:center;padding:4vmin}
+.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:min(1100px,92vw);text-align:center}
+.lb img{max-width:100%;max-height:78vh;object-fit:contain;border-radius:6px}
+.lb figcaption{color:#cfe2fb;margin-top:1rem;font-size:.95rem}
+.lb-x{position:absolute;top:1.2rem;inset-inline-end:1.4rem;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:1.8rem;line-height:1;cursor:pointer}
+.lb-x:hover{background:rgba(255,255,255,.22)}
+
+/* ── embedded video ──────────────────────────────────────────────── */
+.vids{display:grid;gap:1.6rem;margin-top:2.4rem}
+.vid{margin:0}
+.vid-frame{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--navy)}
+.vid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid figcaption{font-size:.88rem;color:#50607a;margin-top:.6rem}
+
+/* ── navigation polish ───────────────────────────────────────────── */
+.nav a{position:relative;transition:color .2s ease}
+.nav a::after{content:"";position:absolute;inset-inline-start:0;bottom:-6px;height:2px;width:100%;background:var(--green);transform:scaleX(0);transform-origin:inline-end;transition:transform .3s ease}
+.nav a:hover::after,.nav a[aria-current="page"]::after{transform:scaleX(1);transform-origin:inline-start}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+
+/* ── research papers ─────────────────────────────────────────────── */
+.papers{margin-top:3rem;border-top:1px solid #dde4ee;padding-top:2rem}
+.paperlist{list-style:none;counter-reset:pp;padding:0;margin:1.5rem 0 0;display:grid;gap:1.3rem}
+.paperlist li{counter-increment:pp;padding-inline-start:3rem;position:relative}
+.paperlist li::before{content:counter(pp,decimal-leading-zero);position:absolute;inset-inline-start:0;top:.15rem;font-size:.9rem;color:var(--blue-mid);font-weight:600}
+.paperlist h3{font-size:1.02rem;line-height:1.55;margin:0 0 .3rem;font-weight:600;color:var(--navy)}
+.paperlist .by{font-size:.88rem;color:#50607a;margin:0}
