@@ -8,6 +8,11 @@ import hashlib, html, os, pathlib, shutil
 
 OUT = pathlib.Path(__file__).parent / "public"
 
+def sized(rel, variant="sm"):
+    """Serve a resized copy where one exists; the hero keeps the full image."""
+    cand = pathlib.Path(variant) / rel
+    return str(cand) if (OUT / "assets" / "img" / cand).exists() else rel
+
 def asset_v(rel):
     """Short content hash, appended to asset URLs so browsers refetch on change."""
     f = OUT / rel
@@ -409,7 +414,7 @@ def home():
         thumb = '<span class="ithumb ithumb-none"></span>'
         for img, _c1, _c2 in a.get("shots", []):
             if (OUT / "assets" / "img" / img).exists():
-                thumb = f'<span class="ithumb"><img src="/assets/img/{img}" alt="" loading="lazy"></span>'
+                thumb = f'<span class="ithumb"><img src="/assets/img/{sized(img)}" alt="" loading="lazy" decoding="async"></span>'
                 break
         rows += f"""<li><a class="item has-thumb" href="/work/{a['slug']}/">
       {thumb}
@@ -420,7 +425,7 @@ def home():
 
     body = f"""
 <section class="hero">
-  <div class="hero-bg" id="heroshot"><img src="/assets/img/gallery/wesc-181348197749903.jpg" alt="" class='on' data-cap-ar="الزيارة الميدانية لمحطة المنارة لتنقية المياه، أكتوبر ٢٠٢٢" data-cap-en="The field visit to Al-Manara water treatment plant, October 2022" loading="eager"><img src="/assets/img/gallery/wesc-224747686743287.jpg" alt=""  data-cap-ar="اليوم العالمي للمياه ويوم البحث العلمي، قاعة الشهيد، مارس ٢٠٢٣" data-cap-en="World Water Day and the scientific research day, Al-Shaheed Hall, March 2023" loading="lazy"><img src="/assets/img/people/geneva-1.jpg" alt=""  data-cap-ar="نصرالدين آدم مع وفد الشباب في المؤتمر السادس لاتفاقية ميناماتا، جنيف، نوفمبر ٢٠٢٥" data-cap-en="Nasr Aldeen Adam with the youth delegation at Minamata COP-6, Geneva, November 2025" loading="lazy"><img src="/assets/img/people/hero-mongolia.jpg" alt=""  data-cap-ar="سجود صديق ضمن الوفد السوداني الرسمي في مؤتمر مكافحة التصحر، أولان باتور، أغسطس ٢٠٢٦" data-cap-en="Sujood Siddig within Sudan's official delegation at UNCCD COP17, Ulaanbaatar, August 2026" loading="lazy"><img src="/assets/img/people/hero-cairo.jpg" alt=""  data-cap-ar="عمر محمد سالم في المؤتمر الإقليمي للشباب حول المناخ، القاهرة، نوفمبر ٢٠٢٣" data-cap-en="Omer Mohamed Salim at the Regional Conference of Youth on Climate, Cairo, November 2023" loading="lazy"><img src="/assets/img/people/hero-addis.jpg" alt=""  data-cap-ar="محمد آدم في القمة التمهيدية لمنظمات المجتمع المدني، أديس أبابا، فبراير ٢٠٢٦" data-cap-en="Mohamed Adam at the civil society pre-summit, Addis Ababa, February 2026" loading="lazy"></div>
+  <div class="hero-bg" id="heroshot"><img src="/assets/img/gallery/wesc-181348197749903.jpg" alt="" class="on" fetchpriority="high" data-cap-ar="الزيارة الميدانية لمحطة المنارة لتنقية المياه، أكتوبر ٢٠٢٢" data-cap-en="The field visit to Al-Manara water treatment plant, October 2022"><img data-src="/assets/img/gallery/wesc-224747686743287.jpg" alt="" data-cap-ar="اليوم العالمي للمياه ويوم البحث العلمي، قاعة الشهيد، مارس ٢٠٢٣" data-cap-en="World Water Day and the scientific research day, Al-Shaheed Hall, March 2023" decoding="async"><img data-src="/assets/img/people/geneva-1.jpg" alt="" data-cap-ar="نصرالدين آدم مع وفد الشباب في المؤتمر السادس لاتفاقية ميناماتا، جنيف، نوفمبر ٢٠٢٥" data-cap-en="Nasr Aldeen Adam with the youth delegation at Minamata COP-6, Geneva, November 2025" decoding="async"><img data-src="/assets/img/people/hero-mongolia.jpg" alt="" data-cap-ar="سجود صديق ضمن الوفد السوداني الرسمي في مؤتمر مكافحة التصحر، أولان باتور، أغسطس ٢٠٢٦" data-cap-en="Sujood Siddig within Sudan's official delegation at UNCCD COP17, Ulaanbaatar, August 2026" decoding="async"><img data-src="/assets/img/people/hero-cairo.jpg" alt="" data-cap-ar="عمر محمد سالم في المؤتمر الإقليمي للشباب حول المناخ، القاهرة، نوفمبر ٢٠٢٣" data-cap-en="Omer Mohamed Salim at the Regional Conference of Youth on Climate, Cairo, November 2023" decoding="async"><img data-src="/assets/img/people/hero-addis.jpg" alt="" data-cap-ar="محمد آدم في القمة التمهيدية لمنظمات المجتمع المدني، أديس أبابا، فبراير ٢٠٢٦" data-cap-en="Mohamed Adam at the civil society pre-summit, Addis Ababa, February 2026" decoding="async"></div>
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="shell hero-copy">
     <p class="kicker">
@@ -593,14 +598,14 @@ def work():
             cover = ""
             for img, _c1, _c2 in a.get("shots", []):
                 if (OUT / "assets" / "img" / img).exists():
-                    cover = f'<img src="/assets/img/{img}" alt="" loading="lazy">'
+                    cover = f'<img src="/assets/img/{sized(img)}" alt="" loading="lazy" decoding="async">'
                     break
             if not cover:
                 cover = f'<span class="cover-none a-{a["area"]}">{AREA_ICON[a["area"]]}</span>'
             who = ""
             if a.get("person"):
                 n_ar, n_en, ph, _r1, _r2 = a["person"]
-                who = (f'<span class="cface"><img src="/assets/img/people/{ph}" alt="" loading="lazy">'
+                who = (f'<span class="cface"><img src="/assets/img/{sized(f"people/{ph}", "xs")}" alt="" loading="lazy" decoding="async">'
                        + T(n_ar, n_en, "span") + "</span>")
             cards += f"""<li class="wcard" data-area="{a['area']}">
               <a class="wcard-in" href="/work/{a['slug']}/">
@@ -636,7 +641,7 @@ def activity_page(a):
     for img, cap_ar, cap_en in a.get("shots", []):
         if not (OUT / "assets" / "img" / img).exists():
             continue
-        shots += f"""<figure class="shot"><img src="/assets/img/{img}" alt="" loading="lazy">{T(cap_ar, cap_en, "figcaption")}</figure>"""
+        shots += f"""<figure class="shot"><img src="/assets/img/{sized(img)}" alt="" loading="lazy" decoding="async">{T(cap_ar, cap_en, "figcaption")}</figure>"""
     n_shots = len([1 for img, _, _ in a.get("shots", []) if (OUT / "assets" / "img" / img).exists()])
     toggle = ""
     if n_shots > 12:
@@ -650,7 +655,7 @@ def activity_page(a):
     who = ""
     if a.get("person"):
         n_ar, n_en, ph, r_ar, r_en = a["person"]
-        who = (f'<div class="byline"><figure><img src="/assets/img/people/{ph}" alt="{esc(n_en)}" loading="lazy"></figure>'
+        who = (f'<div class="byline"><figure><img src="/assets/img/{sized(f"people/{ph}", "xs")}" alt="{esc(n_en)}" loading="lazy" decoding="async"></figure>'
                f'<div>{T(n_ar, n_en, "p", "byname")}{T(r_ar, r_en, "p", "byrole")}</div></div>')
     paras = "".join(T(ar, en) for ar, en in a.get("body", []))
     video = ""

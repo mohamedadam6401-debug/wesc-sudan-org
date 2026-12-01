@@ -183,7 +183,14 @@
   if (imgs.length < 2) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var at = 0;
+  // each frame is fetched one cycle before it is shown, never all at once
+  function load(i) {
+    var im = imgs[(i + imgs.length) % imgs.length];
+    if (im && im.dataset.src && !im.getAttribute('src')) im.setAttribute('src', im.dataset.src);
+  }
+  setTimeout(function () { load(1); }, 2500);
   setInterval(function () {
+    load(at + 2);
     imgs[at].classList.remove('on');
     at = (at + 1) % imgs.length;
     imgs[at].classList.add('on');
