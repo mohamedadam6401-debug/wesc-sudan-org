@@ -80,7 +80,7 @@
       filterBar.querySelectorAll('button').forEach(function (x) {
         x.setAttribute('aria-pressed', String(x === b));
       });
-      document.querySelectorAll('.items > li[data-area]').forEach(function (li) {
+      document.querySelectorAll('.wgrid > li[data-area], .items > li[data-area]').forEach(function (li) {
         li.hidden = !(want === 'all' || li.dataset.area === want);
       });
       // hide a year heading whose items are all filtered out

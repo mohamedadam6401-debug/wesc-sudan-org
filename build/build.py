@@ -254,6 +254,12 @@ ALSO = [("باكو، أذربيجان","Baku, Azerbaijan","مؤتمر الأطر
         ("بيليم، البرازيل","Belém, Brazil","مؤتمر الأطراف لاتفاقية المناخ COP30 · ٢٠٢٥","UN Climate Change Conference COP30 · 2025"),
         ("كينيا","Kenya","مشاركة إقليمية","Regional participation")]
 
+AREA_ICON = {
+ "climate": '<svg viewBox="0 0 64 64" class="aicon" aria-hidden="true"><circle cx="32" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M32 7v5M32 36v5M15 24h5M44 24h5M20 12l3.5 3.5M40.5 32.5L44 36M44 12l-3.5 3.5M23.5 32.5L20 36"/></g><path d="M8 48c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4 5-4 8-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M8 56c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4 5-4 8-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".45"/></svg>',
+ "education": '<svg viewBox="0 0 64 64" class="aicon" aria-hidden="true"><path d="M32 20c-6-5-14-6-22-5v34c8-1 16 0 22 5 6-5 14-6 22-5V15c-8-1-16 0-22 5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 20v34" stroke="currentColor" stroke-width="2.4"/></svg>',
+ "waste": '<svg viewBox="0 0 64 64" class="aicon" aria-hidden="true"><path d="M32 6s13 14 13 23a13 13 0 1 1-26 0C19 20 32 6 32 6z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M21 28h22M20 35h24M22 42h20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".55"/></svg>',
+}
+
 AR_MONTH = {1:"يناير",2:"فبراير",3:"مارس",4:"أبريل",5:"مايو",6:"يونيو",7:"يوليو",
             8:"أغسطس",9:"سبتمبر",10:"أكتوبر",11:"نوفمبر",12:"ديسمبر"}
 EN_MONTH = {1:"January",2:"February",3:"March",4:"April",5:"May",6:"June",7:"July",
@@ -341,6 +347,52 @@ def phead(ar_t, en_t, ar_p, en_p, crumb_ar="الرئيسية", crumb_en="Home", 
 </div></section>"""
 
 # ── pages ──────────────────────────────────────────────────────────────────
+def impact_band():
+    """Figures and a chart drawn from the record itself, so they cannot drift."""
+    from collections import Counter
+    years = Counter(a["year"] for a in ACTIVITIES)
+    span = list(range(min(years), max(years) + 1))
+    peak = max(years.values())
+    W, H, pad = 560, 190, 26
+    step = (W - pad * 2) / len(span)
+    bars, labs = "", ""
+    for i, y in enumerate(span):
+        n = years.get(y, 0)
+        h = (H - pad * 2 - 18) * (n / peak) if n else 0
+        x = pad + i * step + step * 0.22
+        bw = step * 0.56
+        bars += (f'<rect x="{x:.1f}" y="{H - pad - 18 - h:.1f}" width="{bw:.1f}" height="{h:.1f}" rx="3" '
+                 f'fill="{"#0BB15E" if y >= 2023 else "#438ADA"}"/>')
+        if n:
+            bars += (f'<text x="{x + bw/2:.1f}" y="{H - pad - 24 - h:.1f}" text-anchor="middle" '
+                     f'font-size="12" fill="#07224D" font-weight="600">{n}</text>')
+        labs += (f'<text x="{x + bw/2:.1f}" y="{H - pad + 2:.1f}" text-anchor="middle" '
+                 f'font-size="11" fill="#50607a">{y}</text>')
+    chart = (f'<svg viewBox="0 0 {W} {H}" class="ichart" role="img" '
+             f'aria-label="Activities per year, 2022 to 2026">'
+             f'<line x1="{pad}" y1="{H-pad-18}" x2="{W-pad}" y2="{H-pad-18}" stroke="#dde4ee" stroke-width="1.5"/>'
+             f'{bars}{labs}</svg>')
+    figs = [("٧", "7", "دول استضافت مشاركات أعضائنا", "countries have hosted our members"),
+            ("٤", "4", "قارات", "continents"),
+            ("٦", "6", "أوراق بحثية قُدّمت في يوم البحث العلمي", "research papers presented on the research day"),
+            ("٥٠", "50", "مقهى مناخ حول العالم في اليوم نفسه، واحد منها في السودان",
+             "Climate Cafés worldwide on the same day, one of them in Sudan")]
+    cells = "".join(
+        f'<li><b data-ar="{ar_n}" data-en="{en_n}" dir="auto">{ar_n}</b>{T(ar_t, en_t, "span")}</li>'
+        for ar_n, en_n, ar_t, en_t in figs)
+    return f"""
+<section class="band impact"><div class="shell impact-in">
+  <div>
+    <div class="head2">{T("بالأرقام","By the numbers","h2")}
+      {T("ما تحقّق بين ٢٠٢٢ و٢٠٢٦، في بلد توقّف فيه كثير من الأشياء.",
+         "What was done between 2022 and 2026, in a country where a great deal stopped.","p","lede")}</div>
+    <ul class="figs">{cells}</ul>
+  </div>
+  <figure class="ichart-wrap">{chart}
+    {T("عدد الأنشطة الموثّقة في كل عام. الأزرق ٢٠٢٢، والأخضر من ٢٠٢٣ — عام اندلاع الحرب — فصاعداً.",
+       "Documented activities per year. Blue is 2022; green is 2023 onwards, the year the war began.","figcaption")}</figure>
+</div></section>"""
+
 def home():
     feats = [a for a in ACTIVITIES if a["feature"]][-4:][::-1]
     rows = ""
@@ -406,6 +458,7 @@ def home():
   </ul>
 </div></section>
 
+{impact_band()}
 <section class="band navy"><div class="shell">
   <div class="head2">{T("مختارات من أعمالنا","Selected work","h2")}
     {T("سجلّ موثّق بالتواريخ منذ ٢٠٢٢.","A dated record going back to 2022.","p","lede")}</div>
@@ -520,33 +573,52 @@ NOTE_GAP = ('{NOTE_ON}<p class="note" data-ar="‹ ما بعد ٢٠٢٤ — يُ
 
 def work():
     by_year = {}
-    for a in sorted(ACTIVITIES, key=lambda x:x["date"], reverse=True):
+    for a in sorted(ACTIVITIES, key=lambda x: x["date"], reverse=True):
         by_year.setdefault(a["year"], []).append(a)
     sections = ""
     for y in sorted(by_year, reverse=True):
-        rows = ""
+        cards = ""
         for a in by_year[y]:
-            da,de = fmt_date(a["date"])
-            rows += f"""<li data-area="{a['area']}"><a class="item" href="work/{a['slug']}.html">
-              <span class="when" data-ar="{esc(da)}" data-en="{esc(de)}">{esc(da)}</span>
-              <span>{T(a['ar_t'],a['en_t'],'h3')}{T(a['ar_s'],a['en_s'])}</span>
-              <span class="tag t-{a['area']}" data-ar="{esc(AREAS[a['area']][0])}" data-en="{esc(AREAS[a['area']][1])}">{esc(AREAS[a['area']][0])}</span>
-            </a></li>"""
+            da, de = fmt_date(a["date"])
+            cover = ""
+            for img, _c1, _c2 in a.get("shots", []):
+                if (OUT / "assets" / "img" / img).exists():
+                    cover = f'<img src="assets/img/{img}" alt="" loading="lazy">'
+                    break
+            if not cover:
+                cover = f'<span class="cover-none a-{a["area"]}">{AREA_ICON[a["area"]]}</span>'
+            who = ""
+            if a.get("person"):
+                n_ar, n_en, ph, _r1, _r2 = a["person"]
+                who = (f'<span class="cface"><img src="assets/img/people/{ph}" alt="" loading="lazy">'
+                       + T(n_ar, n_en, "span") + "</span>")
+            cards += f"""<li class="wcard" data-area="{a['area']}">
+              <a class="wcard-in" href="work/{a['slug']}.html">
+                <span class="cover">{cover}</span>
+                <span class="wbody">
+                  <span class="wmeta">
+                    <span class="when" data-ar="{esc(da)}" data-en="{esc(de)}">{esc(da)}</span>
+                    <span class="tag t-{a['area']}" data-ar="{esc(AREAS[a['area']][0])}" data-en="{esc(AREAS[a['area']][1])}">{esc(AREAS[a['area']][0])}</span>
+                  </span>
+                  {T(a['ar_t'], a['en_t'], 'h3')}
+                  {T(a['ar_s'], a['en_s'], 'span', 'wsum')}
+                  {who}
+                  <span class="wmore" data-ar="اقرأ عن هذا النشاط" data-en="Read about this activity">اقرأ عن هذا النشاط</span>
+                </span>
+              </a></li>"""
         n = len(by_year[y])
-        sections += f"""<div class="yearhead"><b dir="ltr">{y}</b>
-          <span data-ar="{n} نشاط" data-en="{n} activities">{n} نشاط</span></div>
-          <ul class="items">{rows}</ul>"""
+        sections += (f'<div class="yearhead"><b dir="ltr">{y}</b>'
+                     f'<span data-ar="{n} نشاط" data-en="{n} activities">{n} نشاط</span></div>'
+                     f'<ul class="wgrid" data-year="{y}">{cards}</ul>')
     fb = ('<div class="filters">'
           '<button aria-pressed="true" data-filter="all" data-ar="الكل" data-en="All">الكل</button>'
           + "".join(f'<button aria-pressed="false" data-filter="{k}" data-ar="{esc(v[0])}" data-en="{esc(v[1])}">{esc(v[0])}</button>'
-                    for k,v in AREAS.items()) + "</div>")
-    body = phead("أعمالنا","Our work",
-      "كل ما قام به النادي منذ تأسيسه، بالتواريخ. ما بعد أبريل ٢٠٢٤ قيد الإضافة.",
-      "Everything the club has done since it was founded, with dates. Entries after April 2024 are still being added.") + f"""
-<section class="band"><div class="shell">{fb}{sections}
-  {NOTE_ON}<p class="note" style="margin-top:2.4rem" data-ar="‹ أنشطة ما بعد أبريل ٢٠٢٤ تُضاف هنا ›" data-en="‹ Activities after April 2024 will be added here ›">‹ أنشطة ما بعد أبريل ٢٠٢٤ تُضاف هنا ›</p>{NOTE_OFF}
-</div></section>"""
-    return page("work.html","أعمالنا","Our work", body)
+                    for k, v in AREAS.items()) + "</div>")
+    body = phead("أعمالنا", "Our work",
+      "كل نشاط قام به النادي منذ تأسيسه، ومشاركات أعضائه في المحافل الدولية — بالتواريخ والصور.",
+      "Every activity the club has run since it was founded, and its members' appearances at international forums — with dates and photographs.") + f"""
+<section class="band"><div class="shell">{fb}{sections}</div></section>"""
+    return page("work.html", "أعمالنا", "Our work", body)
 
 def activity_page(a):
     da, de = fmt_date(a["date"])
