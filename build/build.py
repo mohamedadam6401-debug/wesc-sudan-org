@@ -276,14 +276,14 @@ def fmt_date(iso):
     y,m,d = (int(x) for x in iso.split("-"))
     return f"{d} {AR_MONTH[m]} {y}", f"{d} {EN_MONTH[m]} {y}"
 
-NAV = [("index.html","الرئيسية","Home"), ("about.html","من نحن","About"),
-       ("focus.html","مجالات عملنا","Focus"), ("work.html","أعمالنا","Our work"),
-       ("partners.html","شركاؤنا","Partners"), ("governance.html","الحوكمة","Governance"),
-       ("contact.html","تواصل","Contact")]
+NAV = [("", "الرئيسية", "Home"), ("about/", "من نحن", "About"),
+       ("focus/", "مجالات عملنا", "Focus"), ("work/", "أعمالنا", "Our work"),
+       ("partners/", "شركاؤنا", "Partners"), ("governance/", "الحوكمة", "Governance"),
+       ("contact/", "تواصل", "Contact")]
 
 # ── shell ──────────────────────────────────────────────────────────────────
 def page(slug, title_ar, title_en, body, desc_ar="", depth=0):
-    r = "../" * depth
+    r = "/"
     nav = "".join(
         f'<a href="{r}{h}"{" aria-current=\"page\"" if h==slug else ""} '
         f'data-ar="{esc(a)}" data-en="{esc(e)}">{esc(a)}</a>' for h,a,e in NAV)
@@ -310,7 +310,7 @@ def page(slug, title_ar, title_en, body, desc_ar="", depth=0):
 
 <header class="top">
   <div class="shell top-in">
-    <a class="brand" href="{r}index.html">
+    <a class="brand" href="/">
       <img src="{r}assets/brand/emblem.png" alt="">
       <span class="brand-txt">
         <b data-ar="النادي العلمي للمياه والبيئة" data-en="Water &amp; Environment">النادي العلمي للمياه والبيئة</b>
@@ -349,7 +349,7 @@ def page(slug, title_ar, title_en, body, desc_ar="", depth=0):
 
 def phead(ar_t, en_t, ar_p, en_p, crumb_ar="الرئيسية", crumb_en="Home", r=""):
     return f"""<section class="phead"><div class="shell">
-  <p class="crumb"><a href="{r}index.html" data-ar="{esc(crumb_ar)}" data-en="{esc(crumb_en)}">{esc(crumb_ar)}</a></p>
+  <p class="crumb"><a href="/" data-ar="{esc(crumb_ar)}" data-en="{esc(crumb_en)}">{esc(crumb_ar)}</a></p>
   {T(ar_t, en_t, "h1")}
   {T(ar_p, en_p)}
 </div></section>"""
@@ -409,9 +409,9 @@ def home():
         thumb = '<span class="ithumb ithumb-none"></span>'
         for img, _c1, _c2 in a.get("shots", []):
             if (OUT / "assets" / "img" / img).exists():
-                thumb = f'<span class="ithumb"><img src="assets/img/{img}" alt="" loading="lazy"></span>'
+                thumb = f'<span class="ithumb"><img src="/assets/img/{img}" alt="" loading="lazy"></span>'
                 break
-        rows += f"""<li><a class="item has-thumb" href="work/{a['slug']}.html">
+        rows += f"""<li><a class="item has-thumb" href="/work/{a['slug']}/">
       {thumb}
       <span class="when" data-ar="{esc(da)}" data-en="{esc(de)}">{esc(da)}</span>
       <span>{T(a['ar_t'], a['en_t'], 'h3')}{T(a['ar_s'], a['en_s'])}</span>
@@ -420,7 +420,7 @@ def home():
 
     body = f"""
 <section class="hero">
-  <div class="hero-bg" id="heroshot"><img src="assets/img/gallery/wesc-181348197749903.jpg" alt="" class='on' data-cap-ar="الزيارة الميدانية لمحطة المنارة لتنقية المياه، أكتوبر ٢٠٢٢" data-cap-en="The field visit to Al-Manara water treatment plant, October 2022" loading="eager"><img src="assets/img/gallery/wesc-224747686743287.jpg" alt=""  data-cap-ar="اليوم العالمي للمياه ويوم البحث العلمي، قاعة الشهيد، مارس ٢٠٢٣" data-cap-en="World Water Day and the scientific research day, Al-Shaheed Hall, March 2023" loading="lazy"><img src="assets/img/people/geneva-1.jpg" alt=""  data-cap-ar="نصرالدين آدم مع وفد الشباب في المؤتمر السادس لاتفاقية ميناماتا، جنيف، نوفمبر ٢٠٢٥" data-cap-en="Nasr Aldeen Adam with the youth delegation at Minamata COP-6, Geneva, November 2025" loading="lazy"><img src="assets/img/people/hero-mongolia.jpg" alt=""  data-cap-ar="سجود صديق ضمن الوفد السوداني الرسمي في مؤتمر مكافحة التصحر، أولان باتور، أغسطس ٢٠٢٦" data-cap-en="Sujood Siddig within Sudan's official delegation at UNCCD COP17, Ulaanbaatar, August 2026" loading="lazy"><img src="assets/img/people/hero-cairo.jpg" alt=""  data-cap-ar="عمر محمد سالم في المؤتمر الإقليمي للشباب حول المناخ، القاهرة، نوفمبر ٢٠٢٣" data-cap-en="Omer Mohamed Salim at the Regional Conference of Youth on Climate, Cairo, November 2023" loading="lazy"><img src="assets/img/people/hero-addis.jpg" alt=""  data-cap-ar="محمد آدم في القمة التمهيدية لمنظمات المجتمع المدني، أديس أبابا، فبراير ٢٠٢٦" data-cap-en="Mohamed Adam at the civil society pre-summit, Addis Ababa, February 2026" loading="lazy"></div>
+  <div class="hero-bg" id="heroshot"><img src="/assets/img/gallery/wesc-181348197749903.jpg" alt="" class='on' data-cap-ar="الزيارة الميدانية لمحطة المنارة لتنقية المياه، أكتوبر ٢٠٢٢" data-cap-en="The field visit to Al-Manara water treatment plant, October 2022" loading="eager"><img src="/assets/img/gallery/wesc-224747686743287.jpg" alt=""  data-cap-ar="اليوم العالمي للمياه ويوم البحث العلمي، قاعة الشهيد، مارس ٢٠٢٣" data-cap-en="World Water Day and the scientific research day, Al-Shaheed Hall, March 2023" loading="lazy"><img src="/assets/img/people/geneva-1.jpg" alt=""  data-cap-ar="نصرالدين آدم مع وفد الشباب في المؤتمر السادس لاتفاقية ميناماتا، جنيف، نوفمبر ٢٠٢٥" data-cap-en="Nasr Aldeen Adam with the youth delegation at Minamata COP-6, Geneva, November 2025" loading="lazy"><img src="/assets/img/people/hero-mongolia.jpg" alt=""  data-cap-ar="سجود صديق ضمن الوفد السوداني الرسمي في مؤتمر مكافحة التصحر، أولان باتور، أغسطس ٢٠٢٦" data-cap-en="Sujood Siddig within Sudan's official delegation at UNCCD COP17, Ulaanbaatar, August 2026" loading="lazy"><img src="/assets/img/people/hero-cairo.jpg" alt=""  data-cap-ar="عمر محمد سالم في المؤتمر الإقليمي للشباب حول المناخ، القاهرة، نوفمبر ٢٠٢٣" data-cap-en="Omer Mohamed Salim at the Regional Conference of Youth on Climate, Cairo, November 2023" loading="lazy"><img src="/assets/img/people/hero-addis.jpg" alt=""  data-cap-ar="محمد آدم في القمة التمهيدية لمنظمات المجتمع المدني، أديس أبابا، فبراير ٢٠٢٦" data-cap-en="Mohamed Adam at the civil society pre-summit, Addis Ababa, February 2026" loading="lazy"></div>
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="shell hero-copy">
     <p class="kicker">
@@ -432,8 +432,8 @@ def home():
        "We are young water and environmental engineers in Sudan. We began as a student society at Sudan University of Science and Technology, and kept working through the war — in Khartoum, then Port Sudan.",
        "p", "hero-sub")}
     <div class="cta">
-      <a class="btn btn-pri" href="work.html" data-ar="أعمالنا" data-en="Our work">أعمالنا</a>
-      <a class="btn btn-ghost" href="about.html" data-ar="من نحن" data-en="About us">من نحن</a>
+      <a class="btn btn-pri" href="/work/" data-ar="أعمالنا" data-en="Our work">أعمالنا</a>
+      <a class="btn btn-ghost" href="/about/" data-ar="من نحن" data-en="About us">من نحن</a>
     </div>
   </div>
   <p class="hero-cap" id="herocap" data-ar="الزيارة الميدانية لمحطة المنارة لتنقية المياه، أكتوبر ٢٠٢٢" data-en="The field visit to Al-Manara water treatment plant, October 2022">الزيارة الميدانية لمحطة المنارة لتنقية المياه، أكتوبر ٢٠٢٢</p>
@@ -456,15 +456,15 @@ def home():
     <li><svg viewBox="0 0 64 64" class="aicon" aria-hidden="true"><circle cx="32" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M32 7v5M32 36v5M15 24h5M44 24h5M20 12l3.5 3.5M40.5 32.5L44 36M44 12l-3.5 3.5M23.5 32.5L20 36"/></g><path d="M8 48c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4 5-4 8-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M8 56c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4 5-4 8-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".45"/></svg>{T("المناخ والطاقة المتجددة","Climate and renewable energy","h3")}
       {T("العمل المناخي الذي يقوده الشباب، وبدائل الطاقة العملية للمجتمعات التي تعيش بلا شبكة كهرباء موثوقة.",
          "Youth-led climate work, and practical energy alternatives for communities without a reliable grid.")}
-      <a href="focus.html#climate" data-ar="اقرأ المزيد" data-en="Read more">اقرأ المزيد</a></li>
+      <a href="/focus/#climate" data-ar="اقرأ المزيد" data-en="Read more">اقرأ المزيد</a></li>
     <li><svg viewBox="0 0 64 64" class="aicon" aria-hidden="true"><path d="M32 20c-6-5-14-6-22-5v34c8-1 16 0 22 5 6-5 14-6 22-5V15c-8-1-16 0-22 5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 20v34" stroke="currentColor" stroke-width="2.4"/><path d="M40 30c0 3.3-2.7 6-6 6s-6-2.7-6-6c0-4 6-9 6-9s6 5 6 9z" fill="none" stroke="currentColor" stroke-width="2.2" transform="translate(12 -3) scale(.85)"/></svg>{T("التعليم والتدريب البيئي","Environmental education and training","h3")}
       {T("تدريب الطلاب لدخول سوق العمل، وورش عامة ترفع وعي المجتمع بقضايا المياه والبيئة.",
          "Training students for the job market, and public workshops on water and environmental issues.")}
-      <a href="focus.html#education" data-ar="اقرأ المزيد" data-en="Read more">اقرأ المزيد</a></li>
+      <a href="/focus/#education" data-ar="اقرأ المزيد" data-en="Read more">اقرأ المزيد</a></li>
     <li><svg viewBox="0 0 64 64" class="aicon" aria-hidden="true"><path d="M32 6s13 14 13 23a13 13 0 1 1-26 0C19 20 32 6 32 6z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M21 28h22M20 35h24M22 42h20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".55"/><path d="M12 54h40" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M26 54v5M38 54v5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".5"/></svg>{T("النفايات والتلوث","Waste and pollution","h3")}
       {T("معالجة النفايات الصلبة والبلاستيك وتلوث المياه كمشكلة صحة عامة، لا كقضية بيئية مجردة.",
          "Treating solid waste, plastics and water pollution as a public-health problem, not an abstract environmental one.")}
-      <a href="focus.html#waste" data-ar="اقرأ المزيد" data-en="Read more">اقرأ المزيد</a></li>
+      <a href="/focus/#waste" data-ar="اقرأ المزيد" data-en="Read more">اقرأ المزيد</a></li>
   </ul>
 </div></section>
 
@@ -473,7 +473,7 @@ def home():
   <div class="head2">{T("مختارات من أعمالنا","Selected work","h2")}
     {T("سجلّ موثّق بالتواريخ منذ ٢٠٢٢.","A dated record going back to 2022.","p","lede")}</div>
   <ul class="items">{rows}</ul>
-  <p style="margin-top:2rem"><a class="btn btn-pri" href="work.html" data-ar="السجل الكامل" data-en="The full record">السجل الكامل</a></p>
+  <p style="margin-top:2rem"><a class="btn btn-pri" href="/work/" data-ar="السجل الكامل" data-en="The full record">السجل الكامل</a></p>
 </div></section>
 
 <section class="band rule narrative"><div class="shell">
@@ -490,11 +490,11 @@ def home():
     {T("نحن اليوم أصغر مما كنا، ونعمل ببنية مزدوجة: فرع طلابي معترف به داخل الكلية، وذراع مجتمعي يعمل خارج أسوار الجامعة. يرأس النادي حالياً محمد آدم محمد إبراهيم ضمن بنية إدارية جديدة.",
        "We are smaller than we were, and we work through a dual structure: a recognised student chapter inside the college, and a community arm that operates beyond the university walls. The club is currently led by Mohamed Adam Mohamed Ibrahim under a new governing structure.")}
   </div>
-  <p style="margin-top:2.4rem"><a class="btn btn-blue" href="governance.html" data-ar="كيف ننتظم" data-en="How we are governed">كيف ننتظم</a>
+  <p style="margin-top:2.4rem"><a class="btn btn-blue" href="/governance/" data-ar="كيف ننتظم" data-en="How we are governed">كيف ننتظم</a>
 </p>
 </div></section>
 """
-    return page("index.html", "النادي العلمي للمياه والبيئة", "Water & Environment Scientific Club", body,
+    return page("", "النادي العلمي للمياه والبيئة", "Water & Environment Scientific Club", body,
                 "منظمة شبابية في الخرطوم بحري، السودان — المناخ والمياه والتلوث.")
 
 def about():
@@ -510,7 +510,7 @@ def about():
     {T("في عامه الأول أقام النادي برنامجاً تنويرياً لطلاب المستوى الأول، وعقد أول جمعية عمومية، وأنتج سلسلة Point of View، وشارك في أسبوع العلوم العربي، ثم نظّم يوماً للبحث العلمي في مارس ٢٠٢٣.",
        "In its first year the club ran an induction programme for first-year students, held its first general assembly, produced the Point of View series, took part in Arab Science Week, and organised a scientific research day in March 2023.")}
   </div>
-  <figure class="shot"><img src="assets/img/workshop-discussion.jpg" alt="" loading="lazy"></figure>
+  <figure class="shot"><img src="/assets/img/workshop-discussion.jpg" alt="" loading="lazy"></figure>
 </div></section>
 
 <section class="band navy"><div class="shell">
@@ -540,7 +540,7 @@ def about():
   {NOTE_ON}<p class="note" style="margin-top:1.6rem" data-ar="‹ تُحدَّث الرؤية والرسالة من الدستور عند اعتماده ›" data-en="‹ Vision and mission to be updated from the constitution once adopted ›">‹ تُحدَّث الرؤية والرسالة من الدستور عند اعتماده ›</p>{NOTE_OFF}
 </div></section>
 """
-    return page("about.html","من نحن","About us", body)
+    return page("about/","من نحن","About us", body)
 
 def focus():
     blocks = [
@@ -565,17 +565,17 @@ def focus():
         rows = ""
         for a in sorted(items, key=lambda x:x["date"], reverse=True)[:4]:
             da,de = fmt_date(a["date"])
-            rows += f"""<li><a class="item" href="work/{a['slug']}.html">
+            rows += f"""<li><a class="item" href="/work/{a['slug']}/">
               <span class="when" data-ar="{esc(da)}" data-en="{esc(de)}">{esc(da)}</span>
               <span>{T(a['ar_t'],a['en_t'],'h3')}</span></a></li>"""
         cls = "band navy" if i==1 else ("band" if i==0 else "band rule")
         flip = " flip" if i==1 else ""
         out += f"""<section class="{cls}" id="{aid}"><div class="shell split{flip}">
-          <figure class="shot"><img src="assets/img/{img}" alt="" loading="lazy"></figure>
+          <figure class="shot"><img src="/assets/img/{img}" alt="" loading="lazy"></figure>
           <div><div class="head2">{T(ar_t,en_t,"h2")}{T(ar_b,en_b,"p","lede")}</div>
             <ul class="items">{rows}</ul></div>
         </div></section>"""
-    return page("focus.html","مجالات عملنا","What we work on", out)
+    return page("focus/","مجالات عملنا","What we work on", out)
 
 NOTE_GAP = ('{NOTE_ON}<p class="note" data-ar="‹ ما بعد ٢٠٢٤ — يُضاف هنا ›" '
             'data-en="‹ From 2024 onward — to be added here ›">‹ ما بعد ٢٠٢٤ — يُضاف هنا ›</p>{NOTE_OFF}'
@@ -593,17 +593,17 @@ def work():
             cover = ""
             for img, _c1, _c2 in a.get("shots", []):
                 if (OUT / "assets" / "img" / img).exists():
-                    cover = f'<img src="assets/img/{img}" alt="" loading="lazy">'
+                    cover = f'<img src="/assets/img/{img}" alt="" loading="lazy">'
                     break
             if not cover:
                 cover = f'<span class="cover-none a-{a["area"]}">{AREA_ICON[a["area"]]}</span>'
             who = ""
             if a.get("person"):
                 n_ar, n_en, ph, _r1, _r2 = a["person"]
-                who = (f'<span class="cface"><img src="assets/img/people/{ph}" alt="" loading="lazy">'
+                who = (f'<span class="cface"><img src="/assets/img/people/{ph}" alt="" loading="lazy">'
                        + T(n_ar, n_en, "span") + "</span>")
             cards += f"""<li class="wcard" data-area="{a['area']}">
-              <a class="wcard-in" href="work/{a['slug']}.html">
+              <a class="wcard-in" href="/work/{a['slug']}/">
                 <span class="cover">{cover}</span>
                 <span class="wbody">
                   <span class="wmeta">
@@ -628,7 +628,7 @@ def work():
       "كل نشاط قام به النادي منذ تأسيسه، ومشاركات أعضائه في المحافل الدولية — بالتواريخ والصور.",
       "Every activity the club has run since it was founded, and its members' appearances at international forums — with dates and photographs.") + f"""
 <section class="band"><div class="shell">{fb}{sections}</div></section>"""
-    return page("work.html", "أعمالنا", "Our work", body)
+    return page("work/", "أعمالنا", "Our work", body)
 
 def activity_page(a):
     da, de = fmt_date(a["date"])
@@ -636,7 +636,7 @@ def activity_page(a):
     for img, cap_ar, cap_en in a.get("shots", []):
         if not (OUT / "assets" / "img" / img).exists():
             continue
-        shots += f"""<figure class="shot"><img src="../assets/img/{img}" alt="" loading="lazy">{T(cap_ar, cap_en, "figcaption")}</figure>"""
+        shots += f"""<figure class="shot"><img src="/assets/img/{img}" alt="" loading="lazy">{T(cap_ar, cap_en, "figcaption")}</figure>"""
     n_shots = len([1 for img, _, _ in a.get("shots", []) if (OUT / "assets" / "img" / img).exists()])
     toggle = ""
     if n_shots > 12:
@@ -650,7 +650,7 @@ def activity_page(a):
     who = ""
     if a.get("person"):
         n_ar, n_en, ph, r_ar, r_en = a["person"]
-        who = (f'<div class="byline"><figure><img src="../assets/img/people/{ph}" alt="{esc(n_en)}" loading="lazy"></figure>'
+        who = (f'<div class="byline"><figure><img src="/assets/img/people/{ph}" alt="{esc(n_en)}" loading="lazy"></figure>'
                f'<div>{T(n_ar, n_en, "p", "byname")}{T(r_ar, r_en, "p", "byrole")}</div></div>')
     paras = "".join(T(ar, en) for ar, en in a.get("body", []))
     video = ""
@@ -670,7 +670,7 @@ def activity_page(a):
     k = [x["slug"] for x in order].index(a["slug"])
     def plink(x, dir_ar, dir_en, cls):
         if not x: return ""
-        return (f'<a class="pg {cls}" href="{x["slug"]}.html">'
+        return (f'<a class="pg {cls}" href="/work/{x["slug"]}/">'
                 f'<span class="pg-d" data-ar="{esc(dir_ar)}" data-en="{esc(dir_en)}">{esc(dir_ar)}</span>'
                 + T(x["ar_t"], x["en_t"], "span", "pg-t") + "</a>")
     prev_l = plink(order[k-1] if k > 0 else None, "النشاط السابق", "Previous", "pg-prev")
@@ -679,11 +679,11 @@ def activity_page(a):
     rows = ""
     for x in rel:
         xa,xe = fmt_date(x["date"])
-        rows += f"""<li><a class="item" href="{x['slug']}.html">
+        rows += f"""<li><a class="item" href="/work/{x['slug']}/">
           <span class="when" data-ar="{esc(xa)}" data-en="{esc(xe)}">{esc(xa)}</span>
           <span>{T(x['ar_t'],x['en_t'],'h3')}</span></a></li>"""
     body = f"""<section class="phead"><div class="shell">
-  <p class="crumb"><a href="../work.html" data-ar="أعمالنا" data-en="Our work">أعمالنا</a></p>
+  <p class="crumb"><a href="/work/" data-ar="أعمالنا" data-en="Our work">أعمالنا</a></p>
   {T(a['ar_t'], a['en_t'], 'h1')}
   <p class="crumb" style="margin:1rem 0 0">
     <span data-ar="{esc(da)}" data-en="{esc(de)}">{esc(da)}</span>
@@ -702,7 +702,7 @@ def activity_page(a):
   <ul class="items">{rows}</ul>
 </div></section>
 <nav class="pager"><div class="shell pager-in">{prev_l}{next_l}</div></nav>"""
-    return page("work.html", a["ar_t"], a["en_t"], body, depth=1)
+    return page("work/", a["ar_t"], a["en_t"], body, depth=1)
 
 def partners():
     P = [("cjn-mena", "عضوية","Membership",
@@ -722,7 +722,7 @@ def partners():
     for key, role_ar, role_en, n_ar, n_en, d_ar, d_en in P:
         logo = OUT / "assets" / "img" / "partners" / f"{key}.png"
         if logo.exists():
-            mark = f'<div class="plogo"><img src="assets/img/partners/{key}.png" alt="{esc(n_en)}" loading="lazy"></div>'
+            mark = f'<div class="plogo"><img src="/assets/img/partners/{key}.png" alt="{esc(n_en)}" loading="lazy"></div>'
         else:
             mark = '<div class="plogo plogo-empty" aria-hidden="true"><span></span></div>'
         cards += f"""<li>
@@ -735,7 +735,7 @@ def partners():
       "الجهات التي نعمل معها، وما يربطنا بكل منها.",
       "The organisations we work with, and what each relationship is.") + f"""
 <section class="band"><div class="shell"><ul class="partners">{cards}</ul></div></section>"""
-    return page("partners.html","شركاؤنا","Partners", body)
+    return page("partners/","شركاؤنا","Partners", body)
 
 def governance():
     docs = [("الدستور","Constitution","الوثيقة التأسيسية للنادي","The club's founding document","قيد الإعداد","In preparation"),
@@ -770,7 +770,7 @@ def governance():
   <div class="head2">{T("الفريق","The team","h2")}</div>
   {NOTE_ON}<p class="note" data-ar="‹ أسماء القيادة وأدوارهنّ وصورهنّ — تُنشر بموافقتهنّ ›" data-en="‹ Leadership names, roles and photographs — published with their consent ›">‹ أسماء القيادة وأدوارهنّ وصورهنّ — تُنشر بموافقتهنّ ›</p>{NOTE_OFF}
 </div></section>"""
-    return page("governance.html","الحوكمة","Governance", body)
+    return page("governance/","الحوكمة","Governance", body)
 
 def contact():
     body = phead("تواصل معنا","Get in touch",
@@ -790,7 +790,7 @@ def contact():
      "The club is open to students of the college and to anyone working on water and environmental issues in Sudan. Write to us and tell us what you would like to work on.","p","lede")}</div>
   <a class="btn btn-blue" href="mailto:info@wesc-sudan.org" data-ar="راسلنا" data-en="Email us">راسلنا</a>
 </div></section>"""
-    return page("contact.html","تواصل معنا","Get in touch", body)
+    return page("contact/","تواصل معنا","Get in touch", body)
 
 # ── emit ───────────────────────────────────────────────────────────────────
 NOTE_ON  = "" if DRAFT_NOTES else "<!--"
@@ -798,15 +798,20 @@ NOTE_OFF = "" if DRAFT_NOTES else "-->"
 
 def main():
     (OUT/"work").mkdir(parents=True, exist_ok=True)
-    for old in list((OUT/"work").glob("*.html")) + [OUT/"gallery.html", OUT/"achievements.html"]:
-        old.unlink(missing_ok=True)
-    files = {"index.html": home(), "about.html": about(), "focus.html": focus(),
-             "work.html": work(), "partners.html": partners(),
-             "governance.html": governance(), "contact.html": contact()}
+    import shutil as _sh
+    for stale in ("work", "about", "focus", "partners", "governance", "contact"):
+        _sh.rmtree(OUT/stale, ignore_errors=True)
+    for stale in ("gallery.html", "achievements.html", "about.html", "focus.html",
+                  "work.html", "partners.html", "governance.html", "contact.html"):
+        (OUT/stale).unlink(missing_ok=True)
+    files = {"index.html": home(), "about/index.html": about(), "focus/index.html": focus(),
+             "work/index.html": work(), "partners/index.html": partners(),
+             "governance/index.html": governance(), "contact/index.html": contact()}
     for a in ACTIVITIES:
-        files[f"work/{a['slug']}.html"] = activity_page(a)
+        files[f"work/{a['slug']}/index.html"] = activity_page(a)
     for name, content in files.items():
-        p = OUT/name; p.write_text(content, encoding="utf-8")
+        p = OUT/name; p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(content, encoding="utf-8")
     print(f"built {len(files)} pages into {OUT}")
     for n in sorted(files): print("  ", n)
 

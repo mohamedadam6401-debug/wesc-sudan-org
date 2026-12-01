@@ -1,0 +1,18 @@
+# Old .html URLs kept working after the move to folder-per-page.
+RewriteEngine On
+
+# /index.html -> /
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+RewriteRule ^index\.html$ / [R=301,L]
+
+# /work/<slug>.html -> /work/<slug>/
+RewriteRule ^work/([A-Za-z0-9_-]+)\.html$ /work/$1/ [R=301,L]
+
+# top-level pages
+RewriteRule ^(about|focus|work|partners|governance|contact)\.html$ /$1/ [R=301,L]
+
+# pages that no longer exist, folded into the work record
+RewriteRule ^(gallery|achievements)\.html$ /work/ [R=301,L]
+
+# a bare /work (no slash) should reach the index, not 404
+DirectorySlash On
