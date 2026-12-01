@@ -65,16 +65,6 @@ ACTIVITIES = [
    shots=[("gallery/wesc-183272640890792.jpg","لوحة العرض: مقدمة وتاريخ التحليل الكهربي","Exhibit panel: introduction and history of electrolysis"),
           ("gallery/wesc-183274597557263.jpg","لوحة العرض: كيف يحدث التفاعل والمعادلات","Exhibit panel: how the reaction works, with the equations"),
           ("gallery/wesc-183274624223927.jpg","لوحة العرض: الاستخدامات الصناعية وصور من المعرض","Exhibit panel: industrial uses, with photographs from the exhibition")]),
- dict(slug="international-2022", date="2022-11-06", year=2022, area="climate", feature=True,
-   ar_t="تمثيل السودان في المحافل الدولية", en_t="Representing Sudan internationally",
-   ar_s="حضور ومتابعة للنادي في مؤتمرات المناخ الدولية والإقليمية — COP27 وCOY17 بشرم الشيخ، ومؤتمر الشباب الإقليمي RCOY، ومبادرة الشرق الأوسط الأخضر.",
-   en_s="The club's presence at and coverage of international and regional climate conferences — COP27 and COY17 in Sharm El-Sheikh, the Regional Conference of Youth, and the Middle East Green Initiative.",
-   body=[("جزء من عمل النادي أن يضع السودان في الغرفة. تابع النادي وشارك في محافل المناخ الدولية والإقليمية، من مؤتمر الأطراف السابع والعشرين COP27 ومؤتمر الشباب السابع عشر COY17 في شرم الشيخ، إلى مؤتمر الشباب الإقليمي RCOY ومبادرة الشرق الأوسط الأخضر.",
-          "Part of the club's work is putting Sudan in the room. It followed and took part in international and regional climate forums, from COP27 and the 17th Conference of Youth (COY17) in Sharm El-Sheikh, to the Regional Conference of Youth (RCOY) and the Middle East Green Initiative.")],
-   shots=[("gallery/wesc-180677967816926.jpg","COP27، شرم الشيخ، ٢٠٢٢","COP27, Sharm El-Sheikh, 2022"),
-          ("gallery/wesc-185933877291335.jpg","COY17 — مؤتمر الشباب السابع عشر لتغير المناخ","COY17 — the 17th UN Climate Change Conference of Youth"),
-          ("gallery/wesc-186646273886762.jpg","من جلسات المؤتمر","From the conference sessions"),
-          ("gallery/wesc-187171057167617.jpg","قمة مبادرة الشرق الأوسط الأخضر","The Middle East Green Initiative summit")]),
  dict(slug="research-day-2023", papers=[('تصميم شبكة مياه شرب بحي الهدى مربع ١١ وتركيب عدادات المياه الذكية', 'Design of a drinking-water network for Al-Huda neighbourhood, Block 11, with smart water meters', 'م. ايلاف حسيب، م. محمد الدودو', 'Eng. Ilaf Haseeb, Eng. Mohamed Al-Dodo'), ('تصميم إمداد مياه وصرف صحي لمبنى مجمع الكليات الطبية بجامعة السودان للعلوم والتكنولوجيا', 'Water supply and sanitation design for the Medical Colleges complex at Sudan University of Science and Technology', 'م. ونام هاشم مالك', 'Eng. Wanam Hashim Malik'), ('تطوير وتصميم وحدة مقطر شمسي جديدة لتحلية المياه المالحة', 'Developing and designing a new solar still unit for desalinating saline water', 'م. مبارك أسامة', 'Eng. Mubarak Osama'), ('دراسة مورفولوجيا النيل الأزرق باستخدام نظم المعلومات الجغرافية — حالة الجديد الثورة (١)، السودان', 'Study of Blue Nile river morphology using GIS — case study, Elgadeed Althowra (1), Sudan', 'م. مدثر بانقا، م. محمد جلال', 'Eng. Mudathir Banaga, Eng. Mohamed Jalal'), ('تحديد المناطق المحتملة للمياه الجوفية بمنطقة الخرطوم بحري باستخدام نظم المعلومات الجغرافية والاستشعار عن بُعد والتحليل الهرمي', 'Identifying potential groundwater zones in Khartoum North using GIS, remote sensing and AHP', 'م. أحمد محمد علي، م. حمزة عبد اللطيف', 'Eng. Ahmed Mohamed Ali, Eng. Hamza Abdellatif'), ('دراسة استراتيجية للفيضان بين مدينتي الخرطوم وشندي باستخدام برنامج HEC-HMS', 'A strategic flood study between Khartoum and Shendi using HEC-HMS', 'م. نجوى محمد آدم', 'Eng. Najwa Mohamed Adam')], body=[('في مارس ٢٠٢٣، قبل أسابيع من اندلاع الحرب، نظّم فريق من أعضاء النادي يوم البحث العلمي: دعوة مفتوحة لتقديم الأوراق البحثية، ثم يوم كامل لعرضها ومناقشتها أمام الطلاب وأعضاء هيئة التدريس.', 'In March 2023, weeks before the war began, a team of club members organised a scientific research day: an open call for papers, then a full day of presentations and discussion in front of students and faculty.'), ('كانت الفكرة أن يكتب طلاب الهندسة ويعرضوا أعمالهم في بيئة أقرب إلى المؤتمر منها إلى قاعة الامتحان — أن يدافعوا عن نتائجهم ويجيبوا على الأسئلة. أُعلنت الأوراق في التاسع عشر من مارس، وعُقد اليوم في العشرين، وكُرّم الفريق المنظّم في الثاني والعشرين.', 'The idea was that engineering students should write and present their own work in something closer to a conference than an exam hall — defending findings and taking questions. Papers were announced on 19 March, the day itself was held on 20 March, and the organising team was credited on 22 March.')], date="2023-03-20", year=2023, area="education", feature=True,
    ar_t="يوم البحث العلمي — اليوم العالمي للمياه", en_t="Scientific research day — World Water Day",
    ar_s="دعوة لتقديم الأوراق البحثية، ثم يوم كامل لعرضها ومناقشتها، نظّمه فريق من أعضاء النادي.",
@@ -152,6 +142,74 @@ PENDING = [
    need="عناوين الأوراق وأسماء من قدّمها / paper titles and who presented them"),
 ]
 
+DELEGATES = [
+ dict(key="nasraldeen", photo="nasraldeen.jpg",
+   ar_n="نصرالدين محمد أحمد آدم", en_n="Nasr Aldeen Mohamed Ahmed Adam",
+   ar_r="قسم الهندسة البيئية · طالب بكالوريوس", en_r="Environmental Engineering · undergraduate",
+   ar_e="المؤتمر السادس للأطراف في اتفاقية ميناماتا بشأن الزئبق (COP-6)",
+   en_e="Sixth Conference of the Parties to the Minamata Convention on Mercury (COP-6)",
+   ar_p="جنيف، سويسرا · ٣–٧ نوفمبر ٢٠٢٥", en_p="Geneva, Switzerland · 3–7 November 2025",
+   ar_c="ممثل الشباب والأطفال — دائرة أفريقيا والجنوب العالمي",
+   en_c="Youth and children's representative — Africa and Global South constituency",
+   ar_f="بتمويل من البنك الدولي", en_f="Funded by the World Bank",
+   did=[("نقل أصوات الشباب والأطفال وأفكارهم إلى جلسات المؤتمر.",
+         "Carried the voices and ideas of young people and children into the conference sessions."),
+        ("شارك في صياغة إعلان الشباب والأطفال بشأن الزئبق، الذي اعتمدته سكرتارية الاتفاقية.",
+         "Took part in drafting the Youth and Children's Declaration on Mercury, adopted by the Convention secretariat.")],
+   shots=["geneva-1.jpg","geneva-2.jpg","geneva-3.jpg"]),
+ dict(key="sujood", photo="sujood.jpg",
+   ar_n="سجود عوض الكريم عبدالله صديق", en_n="Sujood Awad Alkarim Abdullah Siddig",
+   ar_r="قسم الهندسة البيئية · طالبة بكالوريوس", en_r="Environmental Engineering · undergraduate",
+   ar_e="الدورة السابعة عشرة لمؤتمر الأطراف في اتفاقية الأمم المتحدة لمكافحة التصحر (UNCCD COP17)",
+   en_e="Seventeenth Conference of the Parties to the UN Convention to Combat Desertification (UNCCD COP17)",
+   ar_p="أولان باتور، منغوليا · ١٧–٢٨ أغسطس ٢٠٢٦", en_p="Ulaanbaatar, Mongolia · 17–28 August 2026",
+   ar_c="ممثلة الشباب ضمن الوفد السوداني الرسمي",
+   en_c="Youth representative within Sudan's official delegation",
+   ar_f="بتمويل من Youth Negotiators Academy", en_f="Funded by the Youth Negotiators Academy",
+   did=[("أسهمت في إعداد أوراق تفاوضية دعمت موقف السودان في مسارَي التمويل وبناء القدرات.",
+         "Helped prepare negotiating papers supporting Sudan's position on the finance and capacity-building tracks."),
+        ("مثّلت الشباب السوداني في جلسات رسمية وفعاليات جانبية، ونقلت صوتهم دولياً.",
+         "Represented Sudanese youth in official sessions and side events, carrying their voice internationally."),
+        ("تابعت نقاشات لجنة استعراض التنفيذ (CRIC) حول تمويل بناء القدرات.",
+         "Followed the Committee for the Review of the Implementation (CRIC) discussions on capacity-building finance.")],
+   shots=["mongolia-1.jpg","mongolia-2.jpg","mongolia-3.jpg"]),
+ dict(key="omer", photo="omer.jpg",
+   ar_n="عمر محمد سالم محمد", en_n="Omer Mohamed Salim Mohamed",
+   ar_r="قسم الهندسة البيئية", en_r="Environmental Engineering",
+   ar_e="المؤتمر الإقليمي للشباب حول المناخ — الشرق الأوسط وشمال أفريقيا (RCOY MENA)",
+   en_e="Regional Conference of Youth on Climate — Middle East and North Africa (RCOY MENA)",
+   ar_p="القاهرة، مصر · نوفمبر ٢٠٢٣", en_p="Cairo, Egypt · November 2023",
+   ar_c="مندوب ممثل للسودان", en_c="Delegate representing Sudan",
+   ar_f="تمويل ذاتي", en_f="Self-funded",
+   did=[("مثّل السودان وعرض التحديات المناخية التي تواجهه والمجتمعات المتأثرة بالنزاعات.",
+         "Represented Sudan and set out the climate challenges it faces, and those facing conflict-affected communities."),
+        ("أسهم في الحوار حول الاستدامة والتكيّف مع تغيّر المناخ.",
+         "Contributed to the dialogue on sustainability and climate adaptation."),
+        ("أبرز أهمية تمكين الشباب من المشاركة في صناعة الحلول.",
+         "Made the case for enabling young people to take part in making the solutions.")],
+   shots=["cairo-1.jpg","cairo-2.jpg","cairo-3.jpg"]),
+ dict(key="mohamed", photo="mohamed.jpg",
+   ar_n="محمد آدم محمد إبراهيم", en_n="Mohamed Adam Mohamed Ibrahim",
+   ar_r="قسم الهندسة البيئية · مؤسس مشارك للنادي", en_r="Environmental Engineering · co-founder of the club",
+   ar_e="القمة التمهيدية لمنظمات المجتمع المدني حول موضوع الاتحاد الأفريقي لعام ٢٠٢٦ (ECOSOCC)",
+   en_e="ECOSOCC Civil Society Pre-Summit on the 2026 African Union Theme of the Year",
+   ar_p="أديس أبابا، إثيوبيا · ٩ فبراير ٢٠٢٦", en_p="Addis Ababa, Ethiopia · 9 February 2026",
+   ar_c="ممثل الشباب ومنظمات المجتمع المدني السودانية",
+   en_c="Representative of youth and Sudanese civil society organisations",
+   ar_f="بتنظيم الاتحاد الأفريقي · ECOSOCC", en_f="Organised by the African Union · ECOSOCC",
+   did=[("نقل تجربة السودان في توفير المياه للنازحين خلال الحرب عبر آبار تعمل بالطاقة الشمسية.",
+         "Carried Sudan's experience of supplying water to displaced people during the war through solar-powered boreholes."),
+        ("طرح صوت الشباب السوداني في نقاشات حوكمة المياه والإصحاح.",
+         "Put the voice of Sudanese youth into the discussions on water and sanitation governance."),
+        ("اقترح ربط موضوع الاتحاد الأفريقي لعام ٢٠٢٦ بأولويات إعادة إعمار السودان.",
+         "Proposed tying the African Union's 2026 theme to Sudan's reconstruction priorities.")],
+   shots=["addis-1.jpg","addis-2.jpg","addis-3.jpg"]),
+]
+
+ALSO = [("باكو، أذربيجان","Baku, Azerbaijan","مؤتمر الأطراف لاتفاقية المناخ COP29 · ٢٠٢٤","UN Climate Change Conference COP29 · 2024"),
+        ("بيليم، البرازيل","Belém, Brazil","مؤتمر الأطراف لاتفاقية المناخ COP30 · ٢٠٢٥","UN Climate Change Conference COP30 · 2025"),
+        ("كينيا","Kenya","مشاركة إقليمية","Regional participation")]
+
 AR_MONTH = {1:"يناير",2:"فبراير",3:"مارس",4:"أبريل",5:"مايو",6:"يونيو",7:"يوليو",
             8:"أغسطس",9:"سبتمبر",10:"أكتوبر",11:"نوفمبر",12:"ديسمبر"}
 EN_MONTH = {1:"January",2:"February",3:"March",4:"April",5:"May",6:"June",7:"July",
@@ -162,7 +220,7 @@ def fmt_date(iso):
 
 NAV = [("index.html","الرئيسية","Home"), ("about.html","من نحن","About"),
        ("focus.html","مجالات عملنا","Focus"), ("work.html","أعمالنا","Our work"),
-       ("gallery.html","الصور","Gallery"), ("partners.html","شركاؤنا","Partners"), ("governance.html","الحوكمة","Governance"),
+       ("achievements.html","إنجازاتنا","Achievements"), ("gallery.html","الصور","Gallery"), ("partners.html","شركاؤنا","Partners"), ("governance.html","الحوكمة","Governance"),
        ("contact.html","تواصل","Contact")]
 
 # ── shell ──────────────────────────────────────────────────────────────────
@@ -527,6 +585,50 @@ def gallery():
   <figure><img id="lbi" src="" alt=""><figcaption id="lbc"></figcaption></figure></div>"""
     return page("gallery.html", "الصور", "Photographs", body)
 
+def achievements():
+    cards = ""
+    for d in DELEGATES:
+        shots = "".join(
+            f'<figure class="dshot"><img src="assets/img/people/{x}" alt="" loading="lazy"></figure>'
+            for x in d["shots"])
+        did = "".join("<li>" + T(a, e) + "</li>" for a, e in d["did"])
+        cards += f"""<article class="dcard" id="{d['key']}">
+          <div class="dhead">
+            <figure class="dportrait"><img src="assets/img/people/{d['photo']}" alt="{esc(d['en_n'])}" loading="lazy"></figure>
+            <div>
+              {T(d['ar_n'], d['en_n'], 'h3')}
+              {T(d['ar_r'], d['en_r'], 'p', 'drole')}
+            </div>
+          </div>
+          <div class="dbody">
+            {T(d['ar_e'], d['en_e'], 'h4')}
+            <dl class="dmeta">
+              <div><dt data-ar="المكان والتاريخ" data-en="Place and date">المكان والتاريخ</dt>{T(d['ar_p'], d['en_p'], 'dd')}</div>
+              <div><dt data-ar="صفة المشاركة" data-en="Capacity">صفة المشاركة</dt>{T(d['ar_c'], d['en_c'], 'dd')}</div>
+              <div><dt data-ar="الجهة" data-en="Supported by">الجهة</dt>{T(d['ar_f'], d['en_f'], 'dd')}</div>
+            </dl>
+            <div class="dshots">{shots}</div>
+            <p class="dlabel" data-ar="ماذا قدّم" data-en="What they contributed">ماذا قدّم</p>
+            <ul class="ddid">{did}</ul>
+          </div>
+        </article>"""
+    also = "".join(
+        f"<li>{T(a_p, e_p, 'h3')}{T(a_e, e_e)}</li>" for a_p, e_p, a_e, e_e in ALSO)
+    body = phead("إنجازات أعضائنا", "Our members' achievements",
+      "سبع دول، أربع قارات، صوتٌ واحد.",
+      "Seven countries, four continents, one voice.") + f"""
+<section class="band"><div class="shell">
+  <div class="prose narrow">
+    {T("خلال سنوات الحرب حمل أعضاء النادي قضايا المياه والبيئة في السودان إلى منصّات إقليمية ودولية في أفريقيا وأوروبا وآسيا وأمريكا الجنوبية. لم تكن هذه المشاركات صدفة — هي ثمرة تعليم هندسي ميداني، وإصرار على البقاء في قلب هذه القضايا رغم الحرب.",
+       "Through the war years, members of the club carried Sudan's water and environmental questions to regional and international platforms across Africa, Europe, Asia and South America. These were not accidents. They are the product of field-based engineering education and a refusal to leave these questions alone while the country was at war.", "p", "lede")}
+  </div>
+  <div class="dgrid">{cards}</div>
+  <div class="head2" style="margin-top:4rem">{T("مشاركات أخرى لأعضاء النادي","Other participations by club members","h2")}</div>
+  <ul class="areas">{also}</ul>
+</div></section>"""
+    return page("achievements.html", "إنجازات أعضائنا", "Our members' achievements", body,
+                "أعضاء النادي في محافل المياه والمناخ والبيئة الدولية، ٢٠٢٣–٢٠٢٦.")
+
 def partners():
     P = [("cjn-mena", "عضوية","Membership",
           "شبكة العدالة المناخية للشرق الأوسط وشمال أفريقيا","Climate Justice Network for the MENA region",
@@ -622,7 +724,7 @@ NOTE_OFF = "" if DRAFT_NOTES else "-->"
 def main():
     (OUT/"work").mkdir(parents=True, exist_ok=True)
     files = {"index.html": home(), "about.html": about(), "focus.html": focus(),
-             "work.html": work(), "gallery.html": gallery(), "partners.html": partners(),
+             "work.html": work(), "achievements.html": achievements(), "gallery.html": gallery(), "partners.html": partners(),
              "governance.html": governance(), "contact.html": contact()}
     for a in ACTIVITIES:
         files[f"work/{a['slug']}.html"] = activity_page(a)
