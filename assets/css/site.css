@@ -457,3 +457,28 @@ html[lang="en"] .wcard-in:hover .wmore::after{transform:translateX(4px)}
 .ichart-wrap{margin:0}
 .ichart{width:100%;height:auto;display:block;background:#fff;border:1px solid #dde4ee;border-radius:12px;padding:.5rem}
 .ichart-wrap figcaption{font-size:.82rem;color:#50607a;margin-top:.8rem;line-height:1.55}
+
+/* ── desktop corrections ─────────────────────────────────────────── */
+/* auto-fill left dead tracks on wide screens when a year had few
+   activities; auto-fit collapses them so the row always reads as full */
+.wgrid{ grid-template-columns:repeat(auto-fit,minmax(290px,1fr)) }
+.cover{ max-height:320px }
+@media (min-width:1500px){
+  .wgrid{ gap:1.9rem }
+  .band{ padding-block:4.2rem }
+}
+
+/* hero caption was landing on top of captions baked into the posters */
+.hero-shot figcaption{
+  inset-block-end:auto; inset-block-start:1rem;
+  inset-inline-start:1rem; inset-inline-end:auto;
+  width:max-content; max-width:min(60%,440px);
+  padding:.5rem .9rem; border-radius:999px;
+  background:rgba(7,34,77,.72); backdrop-filter:blur(6px);
+  font-size:.76rem; line-height:1.45
+}
+
+/* the 50 strip was stranding the figure and the text at opposite ends */
+@media (min-width:1100px){
+  .strip-in{ max-width:960px; margin-inline:auto }
+}

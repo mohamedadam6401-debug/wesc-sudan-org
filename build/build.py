@@ -99,7 +99,7 @@ ACTIVITIES = [
    ar_t="فتح باب العضوية", en_t="Membership opens",
    ar_s="أول دعوة مفتوحة للانضمام إلى النادي بعد شهرين من تأسيسه.",
    en_s="The first open call to join the club, two months after it was founded."),
- dict(slug="zuhair-2022", shots=[("gallery/wesc-215589997659056.jpg", 'نعي الأستاذ زهير عبدالله الطاهر', 'The notice for Ustaz Zuhair Abdullah Al-Tahir')], date="2022-08-20", year=2022, area="education", feature=False,
+ dict(slug="zuhair-2022", date="2022-08-20", year=2022, area="education", feature=False,
    ar_t="تحية إلى الأستاذ زهير عبدالله الطاهر", en_t="A tribute to Ustaz Zuhair Abdullah Al-Tahir",
    ar_s="تحية من النادي إلى الأستاذ زهير عبدالله الطاهر، قسم هندسة موارد المياه.",
    en_s="The club's tribute to Ustaz Zuhair Abdullah Al-Tahir of the Department of Water Resources Engineering."),
