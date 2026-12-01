@@ -87,12 +87,8 @@ ACTIVITIES = [
    ar_t="الزراعة المائية", en_t="Hydroponics",
    ar_s="تعريف بالزراعة المائية كبديل عملي لإنتاج الغذاء في ظروف شح الأرض والمياه.",
    en_s="An introduction to hydroponics as a practical route to growing food where land and water are scarce."),
- dict(slug="rcoy-2023", shots=[("gallery/wesc-356895640195157.jpg", 'المؤتمر الإقليمي للشباب حول المناخ، القاهرة، نوفمبر ٢٠٢٣', 'Regional Conference of Youth on Climate, Cairo, November 2023'), ("gallery/wesc-356895680195153.jpg", 'المؤتمر الإقليمي للشباب حول المناخ، القاهرة، نوفمبر ٢٠٢٣', 'Regional Conference of Youth on Climate, Cairo, November 2023'), ("gallery/wesc-356895683528486.jpg", 'المؤتمر الإقليمي للشباب حول المناخ، القاهرة، نوفمبر ٢٠٢٣', 'Regional Conference of Youth on Climate, Cairo, November 2023'), ("gallery/wesc-361985219686199.jpg", 'المؤتمر الإقليمي للشباب حول المناخ، القاهرة، نوفمبر ٢٠٢٣', 'Regional Conference of Youth on Climate, Cairo, November 2023')], venue=('القاهرة، مصر', 'Cairo, Egypt'), date="2023-11-21", year=2023, area="climate", feature=False,
-   ar_t="مؤتمر الشباب الإقليمي (RCOY)", en_t="Regional Conference of Youth (RCOY)",
-   ar_s="مشاركة النادي في فعاليات مؤتمر الشباب الإقليمي.",
-   en_s="The club took part in the Regional Conference of Youth."),
- dict(slug="climate-cafe-2023", shots=[("gallery/wesc-364584619426259.jpg", 'مقهى المناخ، قاعة SPACE، بورتسودان، ٣٠ نوفمبر ٢٠٢٣', 'Climate Café, SPACE hall, Port Sudan, 30 November 2023'), ("gallery/wesc-366053985945989.jpg", 'مقهى المناخ، قاعة SPACE، بورتسودان، ٣٠ نوفمبر ٢٠٢٣', 'Climate Café, SPACE hall, Port Sudan, 30 November 2023'), ("gallery/wesc-367320542486000.jpg", 'مقهى المناخ، قاعة SPACE، بورتسودان، ٣٠ نوفمبر ٢٠٢٣', 'Climate Café, SPACE hall, Port Sudan, 30 November 2023'), ("gallery/wesc-367320592485995.jpg", 'مقهى المناخ، قاعة SPACE، بورتسودان، ٣٠ نوفمبر ٢٠٢٣', 'Climate Café, SPACE hall, Port Sudan, 30 November 2023'), ("gallery/wesc-367320805819307.jpg", 'مقهى المناخ، قاعة SPACE، بورتسودان، ٣٠ نوفمبر ٢٠٢٣', 'Climate Café, SPACE hall, Port Sudan, 30 November 2023'), ("gallery/wesc-367320812485973.jpg", 'مقهى المناخ، قاعة SPACE، بورتسودان، ٣٠ نوفمبر ٢٠٢٣', 'Climate Café, SPACE hall, Port Sudan, 30 November 2023'), ("gallery/wesc-367320815819306.jpg", 'مقهى المناخ، قاعة SPACE، بورتسودان، ٣٠ نوفمبر ٢٠٢٣', 'Climate Café, SPACE hall, Port Sudan, 30 November 2023'), ("gallery/wesc-367320842485970.jpg", 'مقهى المناخ، قاعة SPACE، بورتسودان، ٣٠ نوفمبر ٢٠٢٣', 'Climate Café, SPACE hall, Port Sudan, 30 November 2023'), ("gallery/wesc-367320889152632.jpg", 'مقهى المناخ، قاعة SPACE، بورتسودان، ٣٠ نوفمبر ٢٠٢٣', 'Climate Café, SPACE hall, Port Sudan, 30 November 2023'), ("gallery/wesc-367320915819296.jpg", 'مقهى المناخ، قاعة SPACE، بورتسودان، ٣٠ نوفمبر ٢٠٢٣', 'Climate Café, SPACE hall, Port Sudan, 30 November 2023'), ("gallery/wesc-367320942485960.jpg", 'مقهى المناخ، قاعة SPACE، بورتسودان، ٣٠ نوفمبر ٢٠٢٣', 'Climate Café, SPACE hall, Port Sudan, 30 November 2023'), ("gallery/wesc-367320975819290.jpg", 'مقهى المناخ، قاعة SPACE، بورتسودان، ٣٠ نوفمبر ٢٠٢٣', 'Climate Café, SPACE hall, Port Sudan, 30 November 2023')], venue=('قاعة SPACE، بورتسودان', 'SPACE hall, Port Sudan'), body=[('في الثلاثين من نوفمبر ٢٠٢٣، وبعد سبعة أشهر من اندلاع الحرب ونزوح معظم أعضاء النادي من الخرطوم، اجتمع في قاعة SPACE ببورتسودان طلاب ومهنيون وأفراد من المجتمع للحديث عن المناخ. كان النادي قد فقد مقرّه ومدينته، وانعقدت الجلسة رغم ذلك.', 'On 30 November 2023, seven months into the war and after most of its members had been displaced from Khartoum, students, professionals and community members gathered at SPACE hall in Port Sudan to talk about climate. The club had lost its premises and its city. The session went ahead anyway.'), ('مقهى المناخ ليس محاضرة. هو صيغة حوارية تُدار في حلقة مفتوحة، يتحدث فيها الحاضرون عن أثر تغيّر المناخ على حياتهم هم، لا كموضوع علمي بعيد. أقيم المقهى ضمن يوم التفعيل العالمي الذي نظّمته منظمة Force of Nature، وكان واحداً من خمسين مقهى أُقيمت حول العالم في اليوم نفسه.', 'A Climate Café is not a lecture. It is a conversational format run as an open circle, where those present speak about how climate change touches their own lives rather than treating it as a distant scientific subject. The café was part of a Global Activation Day organised by Force of Nature, one of fifty held around the world that day.'), ('افتُتح اليوم بتعريف بالنادي قدّمه محمد موسى، تلته حلقة نقاش بعنوان «أثر الحروب على البيئة وتغيّر المناخ» أدارها محمد موسى أحمد وشارك فيها أنمار إبراهيم عبدالله، وآمال عبدالله نادر، وأفراح أحمد عبدالوهاب، ومصطفى إدريس عبدالمؤمن. ثم فُتح باب الأسئلة، وتوزّع الحاضرون على خمس مجموعات عمل بين القاعة الرئيسية وغرفة الورشة.', 'The day opened with an introduction to the club by Mohamed Musa, followed by a panel discussion titled “The effects of wars on the environment and climate change”, moderated by Mohamed Musa Ahmed with Anmar Ibrahim Abdalla, Amal Abdalla Nader, Afrah Ahmed Abdelwahab and Mustafa Idriss Abdelmoamen. Questions followed, and those present split into five working groups across the main hall and the workshop room.'), ('لم ينتهِ البرنامج عند ذلك. بعد يومين، في الثاني من ديسمبر، خرج الفريق إلى شواطئ بورتسودان في حملة نظافة بيئية استمرت خمس ساعات. وبالنسبة لنادٍ تأسس قبل عام ونصف داخل أسوار كلية، ثم فقد مدينته، كان انعقاد كل هذا هو الرسالة نفسها.', 'The programme did not end there. Two days later, on 2 December, the team went out to the beaches of Port Sudan for a five-hour environmental clean-up. For a club founded a year and a half earlier inside the walls of a college, and since displaced from its city, holding any of it was the point.')], date="2023-11-30", year=2023, area="climate", feature=True,
-   ar_t="مقهى المناخ — يوم التفعيل العالمي", en_t="Climate Café — Global Activation Day",
+ dict(slug="climate-cafe-2023", shots=[("gallery/wesc-364584619426259.jpg", 'مقهى المناخ، قاعة SPACE، بورتسودان، ٣٠ نوفمبر ٢٠٢٣', 'Climate Café, SPACE hall, Port Sudan, 30 November 2023'), ("gallery/wesc-366053985945989.jpg", 'مقهى المناخ، قاعة SPACE، بورتسودان، ٣٠ نوفمبر ٢٠٢٣', 'Climate Café, SPACE hall, Port Sudan, 30 November 2023'), ("gallery/wesc-367320542486000.jpg", 'مقهى المناخ، قاعة SPACE، بورتسودان، ٣٠ نوفمبر ٢٠٢٣', 'Climate Café, SPACE hall, Port Sudan, 30 November 2023'), ("gallery/wesc-367320592485995.jpg", 'مقهى المناخ، قاعة SPACE، بورتسودان، ٣٠ نوفمبر ٢٠٢٣', 'Climate Café, SPACE hall, Port Sudan, 30 November 2023'), ("gallery/wesc-367320805819307.jpg", 'مقهى المناخ، قاعة SPACE، بورتسودان، ٣٠ نوفمبر ٢٠٢٣', 'Climate Café, SPACE hall, Port Sudan, 30 November 2023'), ("gallery/wesc-367320812485973.jpg", 'مقهى المناخ، قاعة SPACE، بورتسودان، ٣٠ نوفمبر ٢٠٢٣', 'Climate Café, SPACE hall, Port Sudan, 30 November 2023'), ("gallery/wesc-367320815819306.jpg", 'مقهى المناخ، قاعة SPACE، بورتسودان، ٣٠ نوفمبر ٢٠٢٣', 'Climate Café, SPACE hall, Port Sudan, 30 November 2023'), ("gallery/wesc-367320842485970.jpg", 'مقهى المناخ، قاعة SPACE، بورتسودان، ٣٠ نوفمبر ٢٠٢٣', 'Climate Café, SPACE hall, Port Sudan, 30 November 2023'), ("gallery/wesc-367320889152632.jpg", 'مقهى المناخ، قاعة SPACE، بورتسودان، ٣٠ نوفمبر ٢٠٢٣', 'Climate Café, SPACE hall, Port Sudan, 30 November 2023'), ("gallery/wesc-367320915819296.jpg", 'مقهى المناخ، قاعة SPACE، بورتسودان، ٣٠ نوفمبر ٢٠٢٣', 'Climate Café, SPACE hall, Port Sudan, 30 November 2023'), ("gallery/wesc-367320942485960.jpg", 'مقهى المناخ، قاعة SPACE، بورتسودان، ٣٠ نوفمبر ٢٠٢٣', 'Climate Café, SPACE hall, Port Sudan, 30 November 2023'), ("gallery/wesc-367320975819290.jpg", 'مقهى المناخ، قاعة SPACE، بورتسودان، ٣٠ نوفمبر ٢٠٢٣', 'Climate Café, SPACE hall, Port Sudan, 30 November 2023')], venue=('قاعة SPACE، بورتسودان', 'SPACE hall, Port Sudan'), body=[('في الثلاثين من نوفمبر ٢٠٢٣، وبعد سبعة أشهر من اندلاع الحرب ونزوح معظم أعضاء النادي من الخرطوم، اجتمع في قاعة SPACE ببورتسودان طلاب ومهنيون وأفراد من المجتمع للحديث عن المناخ. كان النادي قد فقد مقرّه ومدينته، وانعقدت الجلسة رغم ذلك.', 'On 30 November 2023, seven months into the war and after most of its members had been displaced from Khartoum, students, professionals and community members gathered at SPACE hall in Port Sudan to talk about climate. The club had lost its premises and its city. The session went ahead anyway.'), ('مقهى المناخ ليس محاضرة. هو صيغة حوارية تُدار في حلقة مفتوحة، يتحدث فيها الحاضرون عن أثر تغيّر المناخ على حياتهم هم، لا كموضوع علمي بعيد. أقيم المقهى ضمن يوم الحراك العالمي الذي نظّمته منظمة Force of Nature، وكان واحداً من خمسين مقهى أُقيمت حول العالم في اليوم نفسه.', 'A Climate Café is not a lecture. It is a conversational format run as an open circle, where those present speak about how climate change touches their own lives rather than treating it as a distant scientific subject. The café was part of a Global Activation Day organised by Force of Nature, one of fifty held around the world that day.'), ('افتُتح اليوم بتعريف بالنادي قدّمه محمد موسى، تلته حلقة نقاش بعنوان «أثر الحروب على البيئة وتغيّر المناخ» أدارها محمد موسى أحمد وشارك فيها أنمار إبراهيم عبدالله، وآمال عبدالله نادر، وأفراح أحمد عبدالوهاب، ومصطفى إدريس عبدالمؤمن. ثم فُتح باب الأسئلة، وتوزّع الحاضرون على خمس مجموعات عمل بين القاعة الرئيسية وغرفة الورشة.', 'The day opened with an introduction to the club by Mohamed Musa, followed by a panel discussion titled “The effects of wars on the environment and climate change”, moderated by Mohamed Musa Ahmed with Anmar Ibrahim Abdalla, Amal Abdalla Nader, Afrah Ahmed Abdelwahab and Mustafa Idriss Abdelmoamen. Questions followed, and those present split into five working groups across the main hall and the workshop room.'), ('لم ينتهِ البرنامج عند ذلك. بعد يومين، في الثاني من ديسمبر، خرج الفريق إلى شواطئ بورتسودان في حملة نظافة بيئية استمرت خمس ساعات. وبالنسبة لنادٍ تأسس قبل عام ونصف داخل أسوار كلية، ثم فقد مدينته، كان انعقاد كل هذا هو الرسالة نفسها.', 'The programme did not end there. Two days later, on 2 December, the team went out to the beaches of Port Sudan for a five-hour environmental clean-up. For a club founded a year and a half earlier inside the walls of a college, and since displaced from its city, holding any of it was the point.')], date="2023-11-30", year=2023, area="climate", feature=True,
+   ar_t="مقهى المناخ — يوم الحراك العالمي", en_t="Climate Café — Global Activation Day",
    ar_s="استضاف النادي مقهى المناخ في قاعة SPACE ببورتسودان، واحداً من خمسين مقهى أُقيمت حول العالم في اليوم نفسه، بالتعاون مع منظمة Force of Nature.",
    en_s="The club hosted a Climate Café at SPACE hall in Port Sudan — one of fifty held worldwide that day, in collaboration with Force of Nature."),
  dict(slug="port-sudan-2023", venue=('بورتسودان، السودان', 'Port Sudan, Sudan'), body=[('في الثاني من ديسمبر ٢٠٢٣، بعد يومين من مقهى المناخ، خرج الفريق إلى شواطئ بورتسودان. خمس ساعات من التاسعة صباحاً حتى الثانية ظهراً في حملة نظافة بيئية، كانت اليوم الثاني والأخير من البرنامج.', "On 2 December 2023, two days after the Climate Café, the team went out to the beaches of Port Sudan. Five hours, nine in the morning until two in the afternoon, on an environmental clean-up — the second and final day of the programme."), ('ثمانية أشهر بعد أن أغلقت الحرب الجامعة وفرّقت الأعضاء، كان النادي لا يزال ينظّم عملاً ميدانياً — في مدينة أخرى، وبمن وصل إليها.', 'Eight months after the war closed the university and scattered the members, the club was still running field work — in a different city, with whoever had reached it.')], date="2023-12-02", year=2023, area="education", feature=True,
@@ -113,6 +109,62 @@ ACTIVITIES = [
    en_s="A reflection published by the club on what Sudan's water and environmental infrastructure will need once the fighting stops.",
    body=[("الحديث عن إعادة البناء في نوفمبر ٢٠٢٣ كان سابقاً لأوانه بكل المقاييس. لكن البنية التحتية للمياه لا تُعاد في يوم، والتخطيط لها يبدأ قبل أن تصمت المدافع.",
           "Talking about rebuilding in November 2023 was premature by any measure. But water infrastructure is not rebuilt in a day, and planning for it starts before the guns stop.")]),
+ dict(slug="rcoy-cairo-2023", shots=[('people/cairo-1.jpg', 'المؤتمر الإقليمي للشباب حول المناخ، القاهرة، نوفمبر ٢٠٢٣', 'Regional Conference of Youth on Climate, Cairo, November 2023'), ('people/cairo-2.jpg', 'المؤتمر الإقليمي للشباب حول المناخ، القاهرة، نوفمبر ٢٠٢٣', 'Regional Conference of Youth on Climate, Cairo, November 2023'), ('people/cairo-3.jpg', 'المؤتمر الإقليمي للشباب حول المناخ، القاهرة، نوفمبر ٢٠٢٣', 'Regional Conference of Youth on Climate, Cairo, November 2023'), ('gallery/wesc-356895640195157.jpg', 'المؤتمر الإقليمي للشباب حول المناخ، القاهرة، نوفمبر ٢٠٢٣', 'Regional Conference of Youth on Climate, Cairo, November 2023'), ('gallery/wesc-356895680195153.jpg', 'المؤتمر الإقليمي للشباب حول المناخ، القاهرة، نوفمبر ٢٠٢٣', 'Regional Conference of Youth on Climate, Cairo, November 2023'), ('gallery/wesc-356895683528486.jpg', 'المؤتمر الإقليمي للشباب حول المناخ، القاهرة، نوفمبر ٢٠٢٣', 'Regional Conference of Youth on Climate, Cairo, November 2023'), ('gallery/wesc-361985219686199.jpg', 'المؤتمر الإقليمي للشباب حول المناخ، القاهرة، نوفمبر ٢٠٢٣', 'Regional Conference of Youth on Climate, Cairo, November 2023')], date="2023-11-15", year=2023, area="climate", feature=True,
+   person=("عمر محمد سالم محمد", "Omer Mohamed Salim Mohamed", "omer.jpg",
+           "قسم الهندسة البيئية", "Environmental Engineering"),
+   venue=("القاهرة، مصر", "Cairo, Egypt"),
+   ar_t="عمر محمد سالم يمثّل السودان في المؤتمر الإقليمي للشباب حول المناخ",
+   en_t="Omer Mohamed Salim represents Sudan at the Regional Conference of Youth on Climate",
+   ar_s="نوفمبر ٢٠٢٣ — سافر عمر إلى القاهرة مندوباً عن السودان في RCOY MENA، على نفقته الخاصة، وعرض التحديات المناخية التي تواجه المجتمعات المتأثرة بالنزاع.",
+   en_s="November 2023 — Omer travelled to Cairo as a delegate for Sudan at RCOY MENA, at his own expense, and set out the climate challenges facing conflict-affected communities.",
+   body=[("في نوفمبر ٢٠٢٣، وبينما كانت الحرب في شهرها السابع، سافر عمر محمد سالم محمد إلى القاهرة ليحضر المؤتمر الإقليمي للشباب حول المناخ لمنطقة الشرق الأوسط وشمال أفريقيا، مندوباً رسمياً عن السودان وممثلاً للنادي. سافر على نفقته الخاصة.",
+          "In November 2023, with the war in its seventh month, Omer Mohamed Salim Mohamed travelled to Cairo for the Regional Conference of Youth on Climate for the Middle East and North Africa, as an official delegate for Sudan and a representative of the club. He paid his own way."),
+         ("في الجلسات عرض الحالة التي قلّما تُسمع في مؤتمرات المناخ: ماذا يحدث للمياه والبيئة حين تندلع حرب. وأسهم في الحوار حول الاستدامة والتكيّف، وجادل بأن تمكين الشباب من المشاركة في صناعة الحلول ليس إضافة تجميلية بل شرط لنجاحها.",
+          "In the sessions he set out a case rarely heard at climate conferences: what happens to water and the environment when a war breaks out. He contributed to the dialogue on sustainability and adaptation, and argued that giving young people a hand in making the solutions is not decoration but a condition of those solutions working."),
+         ("عاد بشبكة علاقات إقليمية، ومهارات في التحدث أمام الجمهور، وأفكار لمبادرات بيئية شبابية في السودان.",
+          "He came back with a regional network, with public-speaking practice, and with ideas for youth environmental initiatives in Sudan.")]),
+ dict(slug="minamata-geneva-2025", shots=[('people/geneva-1.jpg', 'المؤتمر السادس لاتفاقية ميناماتا، جنيف، نوفمبر ٢٠٢٥', 'Minamata Convention COP-6, Geneva, November 2025'), ('people/geneva-2.jpg', 'المؤتمر السادس لاتفاقية ميناماتا، جنيف، نوفمبر ٢٠٢٥', 'Minamata Convention COP-6, Geneva, November 2025'), ('people/geneva-3.jpg', 'المؤتمر السادس لاتفاقية ميناماتا، جنيف، نوفمبر ٢٠٢٥', 'Minamata Convention COP-6, Geneva, November 2025')], date="2025-11-03", year=2025, area="waste", feature=True,
+   person=("نصرالدين محمد أحمد آدم", "Nasr Aldeen Mohamed Ahmed Adam", "nasraldeen.jpg",
+           "قسم الهندسة البيئية · طالب بكالوريوس", "Environmental Engineering · undergraduate"),
+   venue=("جنيف، سويسرا", "Geneva, Switzerland"),
+   ar_t="نصرالدين آدم يشارك في صياغة إعلان الشباب بشأن الزئبق في جنيف",
+   en_t="Nasr Aldeen Adam helps draft the youth declaration on mercury in Geneva",
+   ar_s="٣–٧ نوفمبر ٢٠٢٥ — حضر نصرالدين المؤتمر السادس للأطراف في اتفاقية ميناماتا بشأن الزئبق ممثلاً للشباب والأطفال عن دائرة أفريقيا والجنوب العالمي، بتمويل من البنك الدولي.",
+   en_s="3–7 November 2025 — Nasr Aldeen attended the sixth Conference of the Parties to the Minamata Convention on Mercury as youth and children's representative for the Africa and Global South constituency, funded by the World Bank.",
+   body=[("من الثالث إلى السابع من نوفمبر ٢٠٢٥ كان نصرالدين محمد أحمد آدم في جنيف، في المؤتمر السادس للأطراف في اتفاقية ميناماتا بشأن الزئبق — الاتفاقية الدولية التي تنظّم استخدام الزئبق والتخلص منه. حضر بصفته ممثلاً للشباب والأطفال عن دائرة أفريقيا والجنوب العالمي، بتمويل من البنك الدولي.",
+          "From 3 to 7 November 2025, Nasr Aldeen Mohamed Ahmed Adam was in Geneva at the sixth Conference of the Parties to the Minamata Convention on Mercury — the international treaty governing the use and disposal of mercury. He was there as the youth and children's representative for the Africa and Global South constituency, funded by the World Bank."),
+         ("نقل أصوات الشباب والأطفال وأفكارهم إلى جلسات المؤتمر، وشارك في صياغة إعلان الشباب والأطفال بشأن الزئبق — وهو النص الذي اعتمدته سكرتارية الاتفاقية لاحقاً.",
+          "He carried the voices and ideas of young people and children into the conference sessions, and took part in drafting the Youth and Children's Declaration on Mercury — the text the Convention secretariat went on to adopt."),
+         ("وصفها بأنها «تجربة تاريخية مليئة بالشغف والإلهام، لأنها تتناول أهم قضايا البيئة والعدالة البيئية».",
+          "He described it as a historic experience, full of passion and inspiration, because it dealt with the most important questions of the environment and environmental justice.")]),
+ dict(slug="ecosocc-addis-2026", shots=[('people/addis-1.jpg', 'القمة التمهيدية لـECOSOCC، أديس أبابا، فبراير ٢٠٢٦', 'The ECOSOCC pre-summit, Addis Ababa, February 2026'), ('people/addis-2.jpg', 'القمة التمهيدية لـECOSOCC، أديس أبابا، فبراير ٢٠٢٦', 'The ECOSOCC pre-summit, Addis Ababa, February 2026'), ('people/addis-3.jpg', 'القمة التمهيدية لـECOSOCC، أديس أبابا، فبراير ٢٠٢٦', 'The ECOSOCC pre-summit, Addis Ababa, February 2026')], date="2026-02-09", year=2026, area="education", feature=True,
+   person=("محمد آدم محمد إبراهيم", "Mohamed Adam Mohamed Ibrahim", "mohamed.jpg",
+           "قسم الهندسة البيئية · رئيس النادي ومؤسس مشارك", "Environmental Engineering · club president and co-founder"),
+   venue=("أديس أبابا، إثيوبيا", "Addis Ababa, Ethiopia"),
+   ar_t="تجربة السودان في مياه النازحين تصل إلى القمة التمهيدية للاتحاد الأفريقي",
+   en_t="Sudan's displacement water response reaches the African Union pre-summit",
+   ar_s="٩ فبراير ٢٠٢٦ — في أديس أبابا، نقل محمد آدم تجربة توفير المياه للنازحين عبر آبار تعمل بالطاقة الشمسية إلى القمة التمهيدية لمنظمات المجتمع المدني حول موضوع الاتحاد الأفريقي لعام ٢٠٢٦.",
+   en_s="9 February 2026 — In Addis Ababa, Mohamed Adam carried Sudan's experience of supplying water to displaced people through solar-powered boreholes into the ECOSOCC civil society pre-summit on the African Union's 2026 theme.",
+   body=[("موضوع الاتحاد الأفريقي لعام ٢٠٢٦ هو «ضمان توافر المياه المستدامة وأنظمة الإصحاح الآمن لتحقيق أهداف أجندة ٢٠٦٣». في التاسع من فبراير ٢٠٢٦ انعقدت في أديس أبابا القمة التمهيدية لمنظمات المجتمع المدني حول هذا الموضوع، نظّمها المجلس الاقتصادي والاجتماعي والثقافي للاتحاد الأفريقي (ECOSOCC).",
+          "The African Union's theme for 2026 is \u201cassuring sustainable water availability and safe sanitation systems to achieve the goals of Agenda 2063\u201d. On 9 February 2026 the civil society pre-summit on that theme met in Addis Ababa, organised by the African Union's Economic, Social and Cultural Council (ECOSOCC)."),
+         ("حضر محمد آدم محمد إبراهيم ممثلاً للشباب ولمنظمات المجتمع المدني السودانية. نقل تجربة السودان العملية في توفير المياه للنازحين خلال الحرب عبر آبار تعمل بالطاقة الشمسية، وطرح صوت الشباب السوداني في نقاشات حوكمة المياه والإصحاح، واقترح ربط موضوع الاتحاد الأفريقي لهذا العام بأولويات إعادة إعمار السودان.",
+          "Mohamed Adam Mohamed Ibrahim attended as a representative of youth and of Sudanese civil society organisations. He carried Sudan's practical experience of supplying water to displaced people during the war through solar-powered boreholes, put the voice of Sudanese youth into the discussions on water and sanitation governance, and proposed tying this year's African Union theme to Sudan's reconstruction priorities."),
+         ("«كان تمثيل السودان في أديس أبابا مسؤولية قبل أن يكون فرصة؛ رجعت مقتنعاً بأن طلاب كليتنا قادرون على المساهمة في حلول المياه لأفريقيا كلها.»",
+          "\u201cRepresenting Sudan in Addis Ababa was a responsibility before it was an opportunity. I came back convinced that our college's students can contribute to water solutions for the whole of Africa.\u201d")]),
+ dict(slug="unccd-mongolia-2026", shots=[('people/mongolia-1.jpg', 'مؤتمر مكافحة التصحر COP17، أولان باتور، أغسطس ٢٠٢٦', 'UNCCD COP17, Ulaanbaatar, August 2026'), ('people/mongolia-2.jpg', 'مؤتمر مكافحة التصحر COP17، أولان باتور، أغسطس ٢٠٢٦', 'UNCCD COP17, Ulaanbaatar, August 2026'), ('people/mongolia-3.jpg', 'مؤتمر مكافحة التصحر COP17، أولان باتور، أغسطس ٢٠٢٦', 'UNCCD COP17, Ulaanbaatar, August 2026')], date="2026-08-17", year=2026, area="climate", feature=True,
+   person=("سجود عوض الكريم عبدالله صديق", "Sujood Awad Alkarim Abdullah Siddig", "sujood.jpg",
+           "قسم الهندسة البيئية · طالبة بكالوريوس", "Environmental Engineering · undergraduate"),
+   venue=("أولان باتور، منغوليا", "Ulaanbaatar, Mongolia"),
+   ar_t="سجود صديق داخل الوفد السوداني الرسمي في مؤتمر مكافحة التصحر",
+   en_t="Sujood Siddig inside Sudan's official delegation at the desertification conference",
+   ar_s="١٧–٢٨ أغسطس ٢٠٢٦ — شاركت سجود في الدورة السابعة عشرة لمؤتمر الأطراف في اتفاقية مكافحة التصحر ضمن الوفد السوداني الرسمي، وأعدّت أوراقاً تفاوضية في مسارَي التمويل وبناء القدرات.",
+   en_s="17–28 August 2026 — Sujood took part in the seventeenth Conference of the Parties to the Convention to Combat Desertification within Sudan's official delegation, preparing negotiating papers on the finance and capacity-building tracks.",
+   body=[("على مدى اثني عشر يوماً، من السابع عشر إلى الثامن والعشرين من أغسطس ٢٠٢٦، كانت سجود عوض الكريم عبدالله صديق في أولان باتور ضمن الوفد السوداني الرسمي إلى الدورة السابعة عشرة لمؤتمر الأطراف في اتفاقية الأمم المتحدة لمكافحة التصحر. رشّحتها ومولّتها Youth Negotiators Academy.",
+          "For twelve days, from 17 to 28 August 2026, Sujood Awad Alkarim Abdullah Siddig was in Ulaanbaatar within Sudan's official delegation to the seventeenth Conference of the Parties to the UN Convention to Combat Desertification. She was nominated and funded by the Youth Negotiators Academy."),
+         ("كونها داخل الوفد الرسمي لا على هامشه يعني عملاً من نوع مختلف: أسهمت في إعداد أوراق تفاوضية دعمت موقف السودان في مسارَي التمويل وبناء القدرات، ومثّلت الشباب السوداني في جلسات رسمية وفعاليات جانبية، وتابعت نقاشات لجنة استعراض التنفيذ (CRIC) حول تمويل بناء القدرات.",
+          "Being inside the official delegation rather than beside it means a different kind of work: she helped prepare negotiating papers supporting Sudan's position on the finance and capacity-building tracks, represented Sudanese youth in official sessions and side events, and followed the Committee for the Review of the Implementation discussions on capacity-building finance."),
+         ("«كان COP17 فرصة لوضع السودان على خريطة القرار؛ تعلّمت أن التأثير يبدأ من فهم التفاوض وربط التوصيات العالمية باحتياجاتنا المحلية.»",
+          "\u201cCOP17 was a chance to put Sudan on the decision map. I learned that influence starts with understanding negotiation, and with tying global recommendations to our own local needs.\u201d")]),
  dict(slug="cjn-mena-2024", body=[('في أبريل ٢٠٢٤ انضم النادي إلى شبكة العدالة المناخية للشرق الأوسط وشمال أفريقيا — أول عضوية إقليمية للنادي، وخطوة من كونه جمعية طلابية إلى كونه طرفاً في نقاش مناخي أوسع من حدود السودان.', "In April 2024 the club joined the Climate Justice Network for the Middle East and North Africa — its first regional membership, and a step from being a student society to being a participant in a climate conversation wider than Sudan's borders.")], date="2024-04-27", year=2024, area="climate", feature=True,
    ar_t="الانضمام إلى شبكة العدالة المناخية (CJN-MENA)",
    en_t="Joined the Climate Justice Network (CJN-MENA)",
@@ -212,7 +264,7 @@ def fmt_date(iso):
 
 NAV = [("index.html","الرئيسية","Home"), ("about.html","من نحن","About"),
        ("focus.html","مجالات عملنا","Focus"), ("work.html","أعمالنا","Our work"),
-       ("achievements.html","إنجازاتنا","Achievements"), ("gallery.html","الصور","Gallery"), ("partners.html","شركاؤنا","Partners"), ("governance.html","الحوكمة","Governance"),
+       ("partners.html","شركاؤنا","Partners"), ("governance.html","الحوكمة","Governance"),
        ("contact.html","تواصل","Contact")]
 
 # ── shell ──────────────────────────────────────────────────────────────────
@@ -294,7 +346,13 @@ def home():
     rows = ""
     for a in feats:
         da, de = fmt_date(a["date"])
-        rows += f"""<li><a class="item" href="work/{a['slug']}.html">
+        thumb = '<span class="ithumb ithumb-none"></span>'
+        for img, _c1, _c2 in a.get("shots", []):
+            if (OUT / "assets" / "img" / img).exists():
+                thumb = f'<span class="ithumb"><img src="assets/img/{img}" alt="" loading="lazy"></span>'
+                break
+        rows += f"""<li><a class="item has-thumb" href="work/{a['slug']}.html">
+      {thumb}
       <span class="when" data-ar="{esc(da)}" data-en="{esc(de)}">{esc(da)}</span>
       <span>{T(a['ar_t'], a['en_t'], 'h3')}{T(a['ar_s'], a['en_s'])}</span>
       <span class="tag t-{a['area']}" data-ar="{esc(AREAS[a['area']][0])}" data-en="{esc(AREAS[a['area']][1])}">{esc(AREAS[a['area']][0])}</span>
@@ -316,7 +374,7 @@ def home():
       <a class="btn btn-ghost" href="about.html" data-ar="من نحن" data-en="About us">من نحن</a>
     </div>
   </div>
-  <figure class="hero-shot"><img src="assets/img/gallery/wesc-181348197749903.jpg" alt=""></figure>
+  <figure class="hero-shot" id="heroshot"><img src="assets/img/gallery/wesc-181348197749903.jpg" alt="" class='on' data-cap-ar="الزيارة الميدانية لمحطة المنارة، أكتوبر ٢٠٢٢" data-cap-en="The field visit to Al-Manara treatment plant, October 2022" loading="eager"><img src="assets/img/gallery/wesc-367320942485960.jpg" alt=""  data-cap-ar="مقهى المناخ، قاعة SPACE، بورتسودان، نوفمبر ٢٠٢٣" data-cap-en="Climate Café, SPACE hall, Port Sudan, November 2023" loading="lazy"><img src="assets/img/gallery/wesc-224747686743287.jpg" alt=""  data-cap-ar="اليوم العالمي للمياه، قاعة الشهيد، مارس ٢٠٢٣" data-cap-en="World Water Day, Al-Shaheed Hall, March 2023" loading="lazy"><img src="assets/img/people/addis-1.jpg" alt=""  data-cap-ar="القمة التمهيدية للاتحاد الأفريقي، أديس أبابا، فبراير ٢٠٢٦" data-cap-en="The African Union pre-summit, Addis Ababa, February 2026" loading="lazy"><img src="assets/img/gallery/wesc-181798874371502.jpg" alt=""  data-cap-ar="أسبوع العلوم العربي، أكتوبر ٢٠٢٢" data-cap-en="Arab Science Week, October 2022" loading="lazy"><figcaption id="herocap" data-ar="الزيارة الميدانية لمحطة المنارة، أكتوبر ٢٠٢٢" data-en="The field visit to Al-Manara treatment plant, October 2022">الزيارة الميدانية لمحطة المنارة، أكتوبر ٢٠٢٢</figcaption></figure>
 </section>
 
 <section class="strip"><div class="shell strip-in">
@@ -332,16 +390,16 @@ def home():
   <div class="head2">{T("مجالات عملنا","What we work on","h2")}
     {T("بدأ النادي داخل الكلية، ويعمل اليوم مع المجتمع المحيط في ثلاثة مجالات.",
        "The club began inside the college and now works with the wider community across three areas.","p","lede")}</div>
-  <ul class="areas">
-    <li>{T("المناخ والطاقة المتجددة","Climate and renewable energy","h3")}
+  <ul class="areas areas-icon">
+    <li><svg viewBox="0 0 64 64" class="aicon" aria-hidden="true"><circle cx="32" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M32 7v5M32 36v5M15 24h5M44 24h5M20 12l3.5 3.5M40.5 32.5L44 36M44 12l-3.5 3.5M23.5 32.5L20 36"/></g><path d="M8 48c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4 5-4 8-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M8 56c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4 5-4 8-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".45"/></svg>{T("المناخ والطاقة المتجددة","Climate and renewable energy","h3")}
       {T("العمل المناخي الذي يقوده الشباب، وبدائل الطاقة العملية للمجتمعات التي تعيش بلا شبكة كهرباء موثوقة.",
          "Youth-led climate work, and practical energy alternatives for communities without a reliable grid.")}
       <a href="focus.html#climate" data-ar="اقرأ المزيد" data-en="Read more">اقرأ المزيد</a></li>
-    <li>{T("التعليم والتدريب البيئي","Environmental education and training","h3")}
+    <li><svg viewBox="0 0 64 64" class="aicon" aria-hidden="true"><path d="M32 20c-6-5-14-6-22-5v34c8-1 16 0 22 5 6-5 14-6 22-5V15c-8-1-16 0-22 5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 20v34" stroke="currentColor" stroke-width="2.4"/><path d="M40 30c0 3.3-2.7 6-6 6s-6-2.7-6-6c0-4 6-9 6-9s6 5 6 9z" fill="none" stroke="currentColor" stroke-width="2.2" transform="translate(12 -3) scale(.85)"/></svg>{T("التعليم والتدريب البيئي","Environmental education and training","h3")}
       {T("تدريب الطلاب لدخول سوق العمل، وورش عامة ترفع وعي المجتمع بقضايا المياه والبيئة.",
          "Training students for the job market, and public workshops on water and environmental issues.")}
       <a href="focus.html#education" data-ar="اقرأ المزيد" data-en="Read more">اقرأ المزيد</a></li>
-    <li>{T("النفايات والتلوث","Waste and pollution","h3")}
+    <li><svg viewBox="0 0 64 64" class="aicon" aria-hidden="true"><path d="M32 6s13 14 13 23a13 13 0 1 1-26 0C19 20 32 6 32 6z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M21 28h22M20 35h24M22 42h20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".55"/><path d="M12 54h40" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M26 54v5M38 54v5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".5"/></svg>{T("النفايات والتلوث","Waste and pollution","h3")}
       {T("معالجة النفايات الصلبة والبلاستيك وتلوث المياه كمشكلة صحة عامة، لا كقضية بيئية مجردة.",
          "Treating solid waste, plastics and water pollution as a public-health problem, not an abstract environmental one.")}
       <a href="focus.html#waste" data-ar="اقرأ المزيد" data-en="Read more">اقرأ المزيد</a></li>
@@ -366,15 +424,15 @@ def home():
        "What happened next is what we measure ourselves by. The club did not stop. We published practical guidance on purifying drinking water with Moringa, okra and cactus for people no treatment plant reaches. We wrote about the war colliding with the flood season. And when we scattered, those of us who reached Port Sudan regrouped there: we hosted a Climate Café in the city in November 2023 and carried on working from it.")}
     {T("في أبريل ٢٠٢٤ انضممنا إلى شبكة العدالة المناخية للشرق الأوسط وشمال أفريقيا. وقد عدنا منذ ذلك الحين إلى الخرطوم.",
        "In April 2024 we joined the Climate Justice Network for the Middle East and North Africa. We have since returned to Khartoum.")}
-    {T("نحن اليوم أصغر مما كنا، ونعمل ببنية مزدوجة: فرع طلابي معترف به داخل الكلية، وذراع مجتمعي يعمل خارج أسوار الجامعة. النادي تقوده نساء.",
-       "We are smaller than we were, and we work through a dual structure: a recognised student chapter inside the college, and a community arm that operates beyond the university walls. The club is women-led.")}
+    {T("نحن اليوم أصغر مما كنا، ونعمل ببنية مزدوجة: فرع طلابي معترف به داخل الكلية، وذراع مجتمعي يعمل خارج أسوار الجامعة. يرأس النادي حالياً محمد آدم محمد إبراهيم ضمن بنية إدارية جديدة.",
+       "We are smaller than we were, and we work through a dual structure: a recognised student chapter inside the college, and a community arm that operates beyond the university walls. The club is currently led by Mohamed Adam Mohamed Ibrahim under a new governing structure.")}
   </div>
   <p style="margin-top:2.4rem"><a class="btn btn-blue" href="governance.html" data-ar="كيف ننتظم" data-en="How we are governed">كيف ننتظم</a>
-  <a class="btn btn-ghost" href="gallery.html" data-ar="الصور" data-en="Photographs">الصور</a></p>
+</p>
 </div></section>
 """
     return page("index.html", "النادي العلمي للمياه والبيئة", "Water & Environment Scientific Club", body,
-                "منظمة شبابية تقودها نساء في الخرطوم بحري، السودان — المناخ والمياه والتلوث.")
+                "منظمة شبابية في الخرطوم بحري، السودان — المناخ والمياه والتلوث.")
 
 def about():
     body = phead("من نحن","About us",
@@ -493,16 +551,25 @@ def work():
 def activity_page(a):
     da, de = fmt_date(a["date"])
     shots = ""
-    for img, cap_ar, cap_en in a.get("shots", [])[:12]:
+    for img, cap_ar, cap_en in a.get("shots", []):
+        if not (OUT / "assets" / "img" / img).exists():
+            continue
         shots += f"""<figure class="shot"><img src="../assets/img/{img}" alt="" loading="lazy">{T(cap_ar, cap_en, "figcaption")}</figure>"""
-    allshots = a.get("shots", [])
-    extra = len(allshots) - 12
-    more = (T(f"و{extra} صورة أخرى من هذا النشاط في الأرشيف المصوّر",
-              f"and {extra} more photographs from this activity in the archive", "p", "more-shots")
-            if extra > 0 else "")
-    gallery = (f'<div class="gallery">{shots}</div>'
-               + (f'<p class="more-link"><a href="../gallery.html">{more}</a></p>' if more else "")) if shots else ""
+    n_shots = len([1 for img, _, _ in a.get("shots", []) if (OUT / "assets" / "img" / img).exists()])
+    toggle = ""
+    if n_shots > 12:
+        toggle = ('<button class="showall" type="button" data-ar="'
+                  + esc(f"عرض كل الصور ({n_shots})") + '" data-en="'
+                  + esc(f"Show all {n_shots} photographs") + '">'
+                  + esc(f"عرض كل الصور ({n_shots})") + "</button>")
+    cls = "gallery folded" if n_shots > 12 else "gallery"
+    gallery = (f'<div class="{cls}">{shots}</div>{toggle}') if shots else ""
     venue = ('<span class="hair"></span>' + T(a["venue"][0], a["venue"][1], "span")) if a.get("venue") else ""
+    who = ""
+    if a.get("person"):
+        n_ar, n_en, ph, r_ar, r_en = a["person"]
+        who = (f'<div class="byline"><figure><img src="../assets/img/people/{ph}" alt="{esc(n_en)}" loading="lazy"></figure>'
+               f'<div>{T(n_ar, n_en, "p", "byname")}{T(r_ar, r_en, "p", "byrole")}</div></div>')
     paras = "".join(T(ar, en) for ar, en in a.get("body", []))
     video = ""
     for vid in a.get("videos", []):
@@ -542,6 +609,7 @@ def activity_page(a):
     <span data-ar="{esc(AREAS[a['area']][0])}" data-en="{esc(AREAS[a['area']][1])}">{esc(AREAS[a['area']][0])}</span>{venue}</p>
 </div></section>
 <section class="band"><div class="shell">
+  {who}
   <div class="prose">{T(a['ar_s'], a['en_s'], 'p', 'lede')}{paras}</div>
   {gallery}
   {papers}
@@ -554,84 +622,6 @@ def activity_page(a):
 <nav class="pager"><div class="shell pager-in">{prev_l}{next_l}</div></nav>"""
     return page("work.html", a["ar_t"], a["en_t"], body, depth=1)
 
-def gallery():
-    """Every photo in assets/img/gallery plus the per-activity shots.
-    Drop files into public/assets/img/gallery/ and they appear here.
-    Optional captions: a file captions.txt with lines  filename|Arabic|English"""
-    gdir = OUT / "assets" / "img" / "gallery"
-    caps = {}
-    cf = gdir / "captions.txt"
-    if cf.exists():
-        for line in cf.read_text(encoding="utf-8").splitlines():
-            parts = [x.strip() for x in line.split("|")]
-            if len(parts) >= 3 and parts[0]:
-                caps[parts[0]] = (parts[1], parts[2])
-    tiles, n = "", 0
-    if gdir.exists():
-        for f in sorted(gdir.iterdir()):
-            if f.suffix.lower() not in (".jpg", ".jpeg", ".png", ".webp"):
-                continue
-            ar, en = caps.get(f.name, ("", ""))
-            n += 1
-            tiles += (f'<figure class="gt"><button class="gt-b" type="button" '
-                      f'data-full="assets/img/gallery/{f.name}" '
-                      f'data-cap-ar="{esc(ar)}" data-cap-en="{esc(en)}">'
-                      f'<img src="assets/img/gallery/{f.name}" alt="{esc(en)}" loading="lazy"></button>'
-                      + (T(ar, en, "figcaption") if ar or en else "") + "</figure>")
-    inner = (f'<div class="gwall">{tiles}</div>' if n else
-             T("لم تُرفع الصور بعد.", "No photographs have been uploaded yet.", "p", "lede"))
-    body = phead("الصور", "Photographs",
-      "سجلّ مصوّر لعمل النادي منذ ٢٠٢٢.",
-      "A photographic record of the club's work since 2022.") + f"""
-<section class="band"><div class="shell">{inner}</div></section>
-<div class="lb" id="lb" hidden><button class="lb-x" id="lbx" aria-label="Close">&times;</button>
-  <figure><img id="lbi" src="" alt=""><figcaption id="lbc"></figcaption></figure></div>"""
-    return page("gallery.html", "الصور", "Photographs", body)
-
-def achievements():
-    cards = ""
-    for d in DELEGATES:
-        shots = "".join(
-            f'<figure class="dshot"><img src="assets/img/people/{x}" alt="" loading="lazy"></figure>'
-            for x in d["shots"])
-        did = "".join("<li>" + T(a, e) + "</li>" for a, e in d["did"])
-        cards += f"""<article class="dcard" id="{d['key']}">
-          <div class="dhead">
-            <figure class="dportrait"><img src="assets/img/people/{d['photo']}" alt="{esc(d['en_n'])}" loading="lazy"></figure>
-            <div>
-              {T(d['ar_n'], d['en_n'], 'h3')}
-              {T(d['ar_r'], d['en_r'], 'p', 'drole')}
-            </div>
-          </div>
-          <div class="dbody">
-            {T(d['ar_e'], d['en_e'], 'h4')}
-            <dl class="dmeta">
-              <div><dt data-ar="المكان والتاريخ" data-en="Place and date">المكان والتاريخ</dt>{T(d['ar_p'], d['en_p'], 'dd')}</div>
-              <div><dt data-ar="صفة المشاركة" data-en="Capacity">صفة المشاركة</dt>{T(d['ar_c'], d['en_c'], 'dd')}</div>
-              <div><dt data-ar="الجهة" data-en="Supported by">الجهة</dt>{T(d['ar_f'], d['en_f'], 'dd')}</div>
-            </dl>
-            <div class="dshots">{shots}</div>
-            <p class="dlabel" data-ar="ماذا قدّم" data-en="What they contributed">ماذا قدّم</p>
-            <ul class="ddid">{did}</ul>
-          </div>
-        </article>"""
-    also = "".join(
-        f"<li>{T(a_p, e_p, 'h3')}{T(a_e, e_e)}</li>" for a_p, e_p, a_e, e_e in ALSO)
-    body = phead("إنجازات أعضائنا", "Our members' achievements",
-      "سبع دول، أربع قارات، صوتٌ واحد.",
-      "Seven countries, four continents, one voice.") + f"""
-<section class="band"><div class="shell">
-  <div class="prose narrow">
-    {T("خلال سنوات الحرب حمل أعضاء النادي قضايا المياه والبيئة في السودان إلى منصّات إقليمية ودولية في أفريقيا وأوروبا وآسيا وأمريكا الجنوبية. لم تكن هذه المشاركات صدفة — هي ثمرة تعليم هندسي ميداني، وإصرار على البقاء في قلب هذه القضايا رغم الحرب.",
-       "Through the war years, members of the club carried Sudan's water and environmental questions to regional and international platforms across Africa, Europe, Asia and South America. These were not accidents. They are the product of field-based engineering education and a refusal to leave these questions alone while the country was at war.", "p", "lede")}
-  </div>
-  <div class="dgrid">{cards}</div>
-  <div class="head2" style="margin-top:4rem">{T("مشاركات أخرى لأعضاء النادي","Other participations by club members","h2")}</div>
-  <ul class="areas">{also}</ul>
-</div></section>"""
-    return page("achievements.html", "إنجازات أعضائنا", "Our members' achievements", body,
-                "أعضاء النادي في محافل المياه والمناخ والبيئة الدولية، ٢٠٢٣–٢٠٢٦.")
-
 def partners():
     P = [("cjn-mena", "عضوية","Membership",
           "شبكة العدالة المناخية للشرق الأوسط وشمال أفريقيا","Climate Justice Network for the MENA region",
@@ -639,7 +629,7 @@ def partners():
           "The club joined the network in April 2024, becoming part of a regional alliance of youth organisations across the Arab world and North Africa."),
          ("force-of-nature", "شريك منفّذ","Delivery partner",
           "Force of Nature","Force of Nature",
-          "منظمة شبابية بريطانية تعمل على تقاطع المناخ والصحة النفسية. أقيم مقهى المناخ في بورتسودان بنوفمبر ٢٠٢٣ بالتعاون معها، ضمن يوم التفعيل العالمي الذي شمل خمسين مقهى حول العالم.",
+          "منظمة شبابية بريطانية تعمل على تقاطع المناخ والصحة النفسية. أقيم مقهى المناخ في بورتسودان بنوفمبر ٢٠٢٣ بالتعاون معها، ضمن يوم الحراك العالمي الذي شمل خمسين مقهى حول العالم.",
           "A UK youth organisation working at the intersection of climate and mental health. The November 2023 Climate Café in Port Sudan was held with them as part of a Global Activation Day spanning fifty cafés worldwide."),
          ("sust", "الجهة المضيفة","Host institution",
           "جامعة السودان للعلوم والتكنولوجيا — كلية هندسة موارد المياه والهندسة البيئية",
@@ -682,7 +672,7 @@ def governance():
     <div><dt data-ar="البنية" data-en="Structure">البنية</dt>
       <dd data-ar="فرع جامعي معترف به داخل كلية هندسة المياه والبيئة، إلى جانب ذراع مجتمعي يعمل ويجمع التمويل خارج أسوار الجامعة." data-en="A faculty-recognised chapter inside the College of Water and Environmental Engineering, alongside a community arm that works and raises funds beyond the university walls.">فرع جامعي معترف به داخل كلية هندسة المياه والبيئة، إلى جانب ذراع مجتمعي يعمل ويجمع التمويل خارج أسوار الجامعة.</dd></div>
     <div><dt data-ar="القيادة" data-en="Leadership">القيادة</dt>
-      <dd data-ar="النادي تقوده نساء. يتراوح عدد النشطين حالياً بين ٥ و١٥ عضواً." data-en="The club is women-led. Between 5 and 15 members are currently active.">النادي تقوده نساء. يتراوح عدد النشطين حالياً بين ٥ و١٥ عضواً.</dd></div>
+      <dd data-ar="يرأس النادي محمد آدم محمد إبراهيم. يتراوح عدد النشطين حالياً بين ٥ و١٥ عضواً." data-en="The club is led by Mohamed Adam Mohamed Ibrahim as president. Between 5 and 15 members are currently active.">يرأس النادي محمد آدم محمد إبراهيم. يتراوح عدد النشطين حالياً بين ٥ و١٥ عضواً.</dd></div>
     <div><dt data-ar="التسجيل" data-en="Registration">التسجيل</dt>
       <dd data-ar="النادي غير مسجّل رسمياً حتى الآن. توجد منظمة سودانية مسجّلة وافقت على أن تكون الجهة الحاملة للميزانية عند الحصول على تمويل." data-en="The club is not yet formally registered. A registered Sudanese NGO has agreed to act as budget holder should funding be awarded.">النادي غير مسجّل رسمياً حتى الآن. توجد منظمة سودانية مسجّلة وافقت على أن تكون الجهة الحاملة للميزانية عند الحصول على تمويل.</dd></div>
     <div><dt data-ar="اللغة" data-en="Language">اللغة</dt>
@@ -726,8 +716,10 @@ NOTE_OFF = "" if DRAFT_NOTES else "-->"
 
 def main():
     (OUT/"work").mkdir(parents=True, exist_ok=True)
+    for old in list((OUT/"work").glob("*.html")) + [OUT/"gallery.html", OUT/"achievements.html"]:
+        old.unlink(missing_ok=True)
     files = {"index.html": home(), "about.html": about(), "focus.html": focus(),
-             "work.html": work(), "achievements.html": achievements(), "gallery.html": gallery(), "partners.html": partners(),
+             "work.html": work(), "partners.html": partners(),
              "governance.html": governance(), "contact.html": contact()}
     for a in ACTIVITIES:
         files[f"work/{a['slug']}.html"] = activity_page(a)

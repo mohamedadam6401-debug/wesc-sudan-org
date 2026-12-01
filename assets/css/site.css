@@ -374,3 +374,45 @@ body.scrolled .top{box-shadow:0 2px 18px rgba(7,34,77,.1);backdrop-filter:satura
 .more-link{margin-top:1.2rem}
 .more-link a{text-decoration:none}
 .more-shots{margin:0;font-size:.9rem;color:var(--blue-mid);font-weight:500}
+
+/* ── byline on a delegation entry ────────────────────────────────── */
+.byline{display:flex;gap:1rem;align-items:center;margin:0 0 2rem;padding:1rem 1.2rem;background:var(--paper);border-radius:12px;max-width:66ch}
+.byline figure{margin:0;flex:0 0 62px}
+.byline img{width:62px;height:62px;border-radius:50%;object-fit:cover;display:block}
+.byname{margin:0 0 .2rem;font-weight:600;color:var(--navy);font-size:1.02rem}
+.byrole{margin:0;font-size:.84rem;color:#50607a}
+
+/* ── folded photo sets ───────────────────────────────────────────── */
+.gallery.folded{max-height:620px;overflow:hidden;position:relative;mask-image:linear-gradient(#000 72%,transparent)}
+.gallery.folded.open{max-height:none;mask-image:none}
+.showall{margin-top:1.2rem;background:none;border:1px solid var(--blue-mid);color:var(--blue);border-radius:999px;padding:.6rem 1.4rem;font:inherit;font-size:.9rem;cursor:pointer;transition:background .2s ease,color .2s ease}
+.showall:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.showall[hidden]{display:none}
+
+/* ── rotating hero ───────────────────────────────────────────────── */
+.hero-shot{position:relative;overflow:hidden}
+.hero-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease}
+.hero-shot img.on{opacity:1}
+.hero-shot figcaption{position:absolute;inset-inline:0;inset-block-end:0;padding:2.4rem 1.4rem .9rem;font-size:.8rem;color:#fff;background:linear-gradient(transparent,rgba(7,34,77,.78));line-height:1.5}
+@media (prefers-reduced-motion:reduce){.hero-shot img{transition:none}}
+
+/* ── focus-area illustrations ────────────────────────────────────── */
+.areas-icon li{padding-top:.4rem}
+.aicon{width:52px;height:52px;display:block;margin-bottom:1rem;color:var(--blue-mid)}
+.areas-icon li:nth-child(2) .aicon{color:var(--green)}
+.areas-icon li:nth-child(3) .aicon{color:var(--blue)}
+
+
+/* ── thumbnails in the work list ─────────────────────────────────── */
+@media (min-width:760px){
+  .item.has-thumb{ grid-template-columns:6rem 8.5rem minmax(0,1fr) auto }
+}
+.ithumb{ display:block; line-height:0 }
+.ithumb img{ width:100%; max-width:6rem; aspect-ratio:4/3; object-fit:cover; border-radius:8px; display:block }
+@media (max-width:759px){
+  .item.has-thumb{ grid-template-columns:4.5rem minmax(0,1fr) }
+  .ithumb{ grid-row:span 3 }
+  .ithumb img{ max-width:4.5rem; aspect-ratio:1 }
+}
+.ithumb-none{ background:rgba(144,220,255,.1); border-radius:8px; aspect-ratio:4/3; max-width:6rem }
+@media (max-width:759px){ .ithumb-none{ max-width:4.5rem; aspect-ratio:1 } }

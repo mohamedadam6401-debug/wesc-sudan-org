@@ -162,3 +162,36 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 })();
+
+/* unfold a long photo set */
+(function () {
+  document.querySelectorAll('.showall').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var g = b.previousElementSibling;
+      if (g) g.classList.add('open');
+      b.hidden = true;
+    });
+  });
+})();
+
+/* hero: step through the photographs */
+(function () {
+  var fig = document.getElementById('heroshot');
+  if (!fig) return;
+  var cap = document.getElementById('herocap');
+  var imgs = [].slice.call(fig.querySelectorAll('img'));
+  if (imgs.length < 2) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var at = 0;
+  setInterval(function () {
+    imgs[at].classList.remove('on');
+    at = (at + 1) % imgs.length;
+    imgs[at].classList.add('on');
+    if (cap) {
+      var en = document.documentElement.getAttribute('lang') === 'en';
+      cap.setAttribute('data-ar', imgs[at].dataset.capAr || '');
+      cap.setAttribute('data-en', imgs[at].dataset.capEn || '');
+      cap.textContent = (en ? imgs[at].dataset.capEn : imgs[at].dataset.capAr) || '';
+    }
+  }, 6000);
+})();
